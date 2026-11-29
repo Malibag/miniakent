@@ -526,7 +526,7 @@ body.gece .yk-sahne { background: #3a4d74; border-color: #0b1220; }
 // Her ziyaretçi cevrimici/<kimlik> yazar, sekme kapanınca silinir; oyun sayıyı window.miniakentCevrimici'den okur.
 // gunluk/<Türkiye tarihi> her tarayıcıda günde bir kez 1 artar. Bağlantı kurulamazsa oyun etkilenmez.
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getDatabase, ref, set, get, update, push, query, orderByChild, orderByValue, startAt, endAt, limitToFirst, limitToLast, onDisconnect, onValue, onChildAdded, onChildRemoved, runTransaction, serverTimestamp, goOffline, goOnline } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+import { getDatabase, ref, set, get, update, push, query, orderByChild, orderByValue, startAt, endAt, limitToFirst, limitToLast, onDisconnect, onValue, onChildAdded, onChildChanged, onChildRemoved, runTransaction, serverTimestamp, goOffline, goOnline } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 try {
 	const app = initializeApp({
 		apiKey: "AIzaSyCC0HI_bln18UBMEDHdAO7CmtMEM3JtM5I",
@@ -599,6 +599,22 @@ try {
 			kostumAc("kostum");
 			setTimeout(kostumKapat, Math.max(0, KOSTUM_BIT - Date.now()));
 		}, Math.max(0, KOSTUM_BAS - Date.now()));
+	}
+	// Protesto halkası (kullanıcı, 2026-11-29): herkes (girişsiz) istediği sakinin halkasını sarıya ya da beyaza çevirir;
+	// kayıt <yol>/<kullanıcı adı> = "s" | "b" (kostümdeki gibi "@" atılır, "." yerine ","). Oyun değişiklikleri
+	// window.miniakentHalkaKuyruk'tan alır (scripts/halka.gd), sayacı window.miniakentHalkaSayi'ye yazar. Oylama
+	// Cuma 4 Aralık 12:00'de kapanır (düğmeler kalkar; kuralda da yazma kapalı), halkalar ve sayaç Cumartesi 00:00'a kadar.
+	// Test sayfası kendi yolunu verir (window.miniakentHalkaYol = "halka_deneme"); canlı sayaç karışmaz.
+	const HALKA_BIT = Date.parse("2026-12-05T00:00:00+03:00");
+	window.miniakentHalkaKuyruk = [];
+	if (Date.now() < HALKA_BIT) {
+		const hy = window.miniakentHalkaYol || "halka";
+		const hk = (k) => "@" + k.replace(/,/g, ".");
+		const hEkle = (s) => { window.miniakentHalkaKuyruk.push([hk(s.key), s.val()]); };
+		onChildAdded(ref(db, hy), hEkle, (e) => console.warn("halka", e));
+		onChildChanged(ref(db, hy), hEkle);
+		onChildRemoved(ref(db, hy), (s) => { window.miniakentHalkaKuyruk.push([hk(s.key), null]); });
+		window.miniakentHalkaSec = (h, r) => set(ref(db, hy + "/" + h.replace(/^@/, "").toLowerCase().replace(/\./g, ",")), r);
 	}
 	// oyuncunun seçtiği kıyafetler (kullanıcı, 2026-11-09; yalnız test sayfası): herkes okur, oyun 2 sn'de bir uygular.
 	// Anahtar sahip/ ile aynı (küçük harf, "."→","), değer "a:kot3|s:fotr0|d:sisme2|y:bot1|x:gunes0,atki4" (kiyafet.gd)
@@ -1904,6 +1920,16 @@ body.mk-foto #mk-cerez, body.mk-foto #kontrol, body.mk-foto #yk-ilk, body.mk-fot
 #mkb .js-pano { position: absolute; top: calc(96px + env(safe-area-inset-top, 0px)); left: 50%; transform: translateX(-50%); max-width: calc(100% - 32px); background: rgba(20,22,28,.74); color: #fff; border-radius: 14px; padding: 6px 12px; font-size: 13px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none; }
 #mkb .js-pano b { color: #ffd23a; }
 #mkb .cevrim { position: absolute; top: calc(60px + env(safe-area-inset-top, 0px)); left: 16px; font-size: 10px; font-weight: 700; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.6); }
+/* protesto halkası sayacı (kullanıcı, 2026-11-29): sol üstte, Nüfus şeridinin altında; sağdaki yuvarlaklara değmez */
+#mkb .halka-sayac { position: absolute; top: calc(60px + env(safe-area-inset-top, 0px)); left: 12px; max-width: calc(var(--en) - 50px);
+	display: flex; flex-wrap: wrap; gap: 0 10px; padding: 6px 10px; border-radius: 14px; background: var(--krem); border: 2px solid var(--kenar);
+	font: 600 11.5px var(--fb); font-variant-numeric: tabular-nums; }
+#mkb .halka-sayac span { white-space: nowrap; }
+/* hangi renk hangi taraf (kullanıcı, 2026-11-29): yazının önünde oyundaki halkanın renginde küçük halka */
+#mkb .halka-sayac i { display: inline-block; width: 10px; height: 10px; margin: 0 5px 0 1px; vertical-align: -1px; border-radius: 50%;
+	border: 3px solid; box-sizing: border-box; box-shadow: 0 0 0 1px var(--kenar); }
+#mkb .halka-sayac i.s { border-color: #ffcc26; }
+#mkb .halka-sayac i.b { border-color: #ffffff; }
 #mkb .mkb-liste { position: absolute; top: calc(98px + env(safe-area-inset-top, 0px)); z-index: 9; display: flex; flex-direction: column; gap: 4px; max-height: 60vh; overflow-y: auto;
 	padding: 6px; border-radius: 14px; background: var(--krem); border: 2px solid var(--kenar); }
 #mkb .mkb-liste button { text-align: left; border: 0; background: none; padding: 7px 10px; border-radius: 10px; font-weight: 700; font-size: 12px; }
@@ -2341,6 +2367,7 @@ ${window.miniakent802 ? `<div class="ust"><div class="serit"><span id="mkb-nufus
 	<div class="fo-renkler" id="mkb-fo-renkler"><button data-r="krem" style="background:#fbf0dc" aria-label="Krem"></button><button data-r="pembe" style="background:#f7b7cf" aria-label="Pembe"></button><button data-r="mavi" style="background:#a9d8f5" aria-label="Gök mavisi"></button><button data-r="limon" style="background:#ffe36e" aria-label="Limon"></button><button data-r="nane" style="background:#a8e6c5" aria-label="Nane"></button><button data-r="lavanta" style="background:#cdb8f2" aria-label="Lavanta"></button><button data-r="gece" style="background:#1f2a4d" aria-label="Gece mavisi"></button></div>
 	<div class="fo-eylem"><button id="mkb-fo-tekrar">Tekrar çek</button><button id="mkb-fo-kaydet">Kaydet</button><button class="paylas" id="mkb-fo-paylas">Paylaş</button></div></div>
 <div class="cevrim" id="mkb-fps" style="top: calc(76px + env(safe-area-inset-top, 0px))" hidden></div>
+<div class="halka-sayac" id="mkb-halka" hidden></div>
 <div class="js-pano" id="mkb-js" hidden></div>
 <div class="mkb-liste" id="mkb-oneri" hidden></div>
 <div class="mkb-liste" id="mkb-bolge" hidden></div>
@@ -2405,6 +2432,17 @@ ${window.miniakent802 ? `<div class="ust"><div class="serit"><span id="mkb-nufus
 		if (ilk) ilk.insertAdjacentHTML("afterbegin", '<span class="simge kucuk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/></svg></span>');
 	}
 	const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+	// Protesto halkası (kullanıcı, 2026-11-29): kartta Girlband Ol'un (başkasının kartında Boğulmaya gönder'in) altında
+	// "Sarı Halka" / "Beyaz Halka"; liderlerin rengi değiştirilemez. Oylama Cuma 4 Aralık 12:00'de kapanır, halkalar ve
+	// sayaç Cumartesi 00:00'a kadar kalır.
+	const HALKA_OY_BIT = Date.parse("2026-12-04T12:00:00+03:00"), HALKA_GOR_BIT = Date.parse("2026-12-05T00:00:00+03:00");
+	const HALKA_LIDER = ["@muhammedhakandogan", "@ozturk_hkn"];
+	const halkaSimdi = () => (window.miniakentSimdi ? window.miniakentSimdi() : Date.now());
+	const halkaDugme = (h) => {
+		if (!h || typeof window.miniakentHalkaSec !== "function" || halkaSimdi() >= HALKA_OY_BIT) return "";
+		const k = HALKA_LIDER.includes(String(h).toLowerCase()) ? " disabled" : "";
+		return `<div class="ikili" style="margin-top:16px"><button class="evet" data-halka="s"${k}>Sarı Halka</button><button class="evet" data-halka="b"${k}>Beyaz Halka</button></div>`;
+	};
 	const sayi = (n) => Number(n).toLocaleString("tr-TR");
 	const tel = "ontouchstart" in window;
 
@@ -2841,7 +2879,8 @@ ${window.miniakent802 ? `<div class="ust"><div class="serit"><span id="mkb-nufus
 			return kart({ handle: karakter, meslek: is.meslek, yer: is.yer, ev: ev.adres }, dy, iste) + ekoKutu(bilgi && bilgi.ekonomi, true) + ekoTeshis
 				+ `<div class="ikili"><button class="evet" data-bogul="1" ${iste ? "disabled" : ""}>Boğulmaya git</button></div>`
 				// "Girlband Ol" (kullanıcı, 2026-11-19): altında, yanlışlıkla basılmasın diye arada boşluk; evde/işte kapalı
-				+ `<div class="ikili" style="margin-top:16px"><button class="evet" data-girlband="1" ${gbKapali(iste) ? "disabled" : ""}>Girlband Ol</button></div>`;
+				+ `<div class="ikili" style="margin-top:16px"><button class="evet" data-girlband="1" ${gbKapali(iste) ? "disabled" : ""}>Girlband Ol</button></div>`
+				+ halkaDugme(karakter);
 		}],
 		is: ["İş", () => {
 			const is = isim(), l = acikIlan(IS_ILAN);
@@ -2918,7 +2957,7 @@ ${window.miniakent802 ? `<div class="ust"><div class="serit"><span id="mkb-nufus
 			const iste = durumYazi()[1];
 			// "Girlband Ol" (kullanıcı, 2026-11-19): Boğulmaya git'in altında, yanlışlıkla basılmasın diye arada boşluk
 			let h = `<div class="etk-ust"><button class="kucuk-d" data-bogul="1" ${iste ? "disabled" : ""}>Boğulmaya git</button>
-				<button class="kucuk-d" data-girlband="1" ${gbKapali(iste) ? "disabled" : ""}>Girlband Ol</button></div>`;
+				<button class="kucuk-d" data-girlband="1" ${gbKapali(iste) ? "disabled" : ""}>Girlband Ol</button></div>${halkaDugme(karakter)}`;
 			if (d.aktif) {
 				const a = d.aktif, sur = a.asama === "suruyor";
 				const as = a.asama === "yol" ? "Yolda" : a.asama === "bekliyor" ? `Kalkışı bekliyor · ${a.kalan} sn` : `Katılıyor · ${Math.max(1, Math.ceil(a.kalan / 60))} dakika kaldı`;
@@ -2949,6 +2988,7 @@ ${window.miniakent802 ? `<div class="ust"><div class="serit"><span id="mkb-nufus
 			<div class="ikili"><button class="hayir" data-evgoster="1">Evini göster</button>${s.is_var ? `<button class="hayir" data-isgoster="1">İş yerini göster</button>` : ""}</div>
 			${T8 ? `<div class="ikili"><button class="hayir" data-fav="${esc(s.handle)}">${favoriMi(s.handle) ? "Favoriden çıkar" : "Favorilere al"}</button></div>` : ""}
 			${dogrulandiMi ? `<div class="ikili"><button class="evet" data-bogulsakin="1" ${m.iste ? "disabled" : ""}>Boğulmaya gönder</button></div>` : ""}
+			${halkaDugme(s.handle)}
 			${karakter ? "" : rozetler[s.handle] ? `<p class="bilgi">Bu karakterin kontrolü sahibinde.</p>` : `<div class="ikili"><button class="evet" data-kontrol="1">Kontrolü Al</button></div>`}
 			${kostumVar() ? (kostumAcik ? kostumIzgara(s.handle) : `<button class="git" data-kostumac="1"><b>Kostüm giydir</b><span>Cadılar Bayramı kostümleri</span><em>40 kostüm</em></button>`) : ""}`;
 		}],
@@ -3568,6 +3608,11 @@ ${window.miniakent802 ? `<div class="ust"><div class="serit"><span id="mkb-nufus
 		else if (d.evgoster) window.miniakentEvGoster && window.miniakentEvGoster();
 		else if (d.isgoster) window.miniakentIsGoster && window.miniakentIsGoster();
 		else if (d.kontrol) window.miniakentKontrolAc && window.miniakentKontrolAc(secilen.handle);
+		else if (d.halka && window.miniakentHalkaSec) {   // protesto halkası: başkasının kartında o, Karakterim'de kendisi
+			const h = sayfaAd === "sakin" && secilen ? secilen.handle : karakter;
+			if (h && !HALKA_LIDER.includes(String(h).toLowerCase()) && halkaSimdi() < HALKA_OY_BIT)
+				window.miniakentHalkaSec(h, d.halka).catch((e) => console.warn("halka", e));
+		}
 		else if (d.bogul) {   // kamera karakteri izler, birkaç saniye içinde sahilde belirir
 			window.miniakentBogul && window.miniakentBogul().catch((e) => console.warn("bogulma", e));
 			window.minikentSearch && window.minikentSearch(karakter);
@@ -3913,7 +3958,8 @@ ${window.miniakent802 ? `<div class="ust"><div class="serit"><span id="mkb-nufus
 			bolge.hidden = true;
 			rozetGetir(secilen.handle);
 			// test sayfasında dokunuş yalnız seçer ve takip eder; kart "@ad takipte" yazısından (kullanıcı, 2026-11-17)
-			if (!YENI || kartIste || (T8 && secilen.handle !== karakter)) ac(secilen.handle === karakter ? "kisi" : "sakin");   // 802: başkasına dokununca kartı açılır (kullanıcı, 2026-11-25)
+			// /test/'te de başkasına dokununca kartı açılır (kullanıcı, 2026-11-29: halka testi için "evet yap")
+			if (!YENI || kartIste || secilen.handle !== karakter) ac(secilen.handle === karakter ? "kisi" : "sakin");   // 802: başkasına dokununca kartı açılır (kullanıcı, 2026-11-25)
 			kartIste = false;
 		}
 		// oyunda bir binaya dokunuldu: bina kartı
@@ -3931,6 +3977,14 @@ ${window.miniakent802 ? `<div class="ust"><div class="serit"><span id="mkb-nufus
 		// kare hızı (yalnız test sayfası; kullanıcı, 2026-11-09: Lite açık/kapalı farkı telefonda görülsün)
 		$("mkb-fps").hidden = !(window.miniakentTest && hud.fps >= 0);  // yalnız test sayfasında
 		$("mkb-fps").textContent = "Kare hızı: " + Math.round(hud.fps) + (window.miniakentLiteAcik ? " · Lite" : "");
+		// protesto halkası sayacı (kullanıcı, 2026-11-29): oyunun saydığı anlık sayılar; test sayfasında kare hızı altına iner
+		const hs = window.miniakentHalkaSayi, hsk = $("mkb-halka");
+		hsk.hidden = !(Array.isArray(hs) && halkaSimdi() < HALKA_GOR_BIT);
+		if (!hsk.hidden) {
+			hsk.innerHTML = `<span><i class="s"></i>Protestocular: ${sayi(hs[0])}</span><span><i class="b"></i>Protesto Karşıtları: ${sayi(hs[1])}</span>`;
+			if (T8) hsk.style.left = "58px";   // 802'de sol üstte Favoriler yıldızı var
+			$("mkb-fps").style.top = (hsk.offsetTop + hsk.offsetHeight + 4) + "px";
+		}
 		// takip edilen kişi: altta "Gözünden gör" ve "Takibi bırak"
 		if (!!hud.takip !== takipVar) { takipVar = !!hud.takip; arayuz(); }
 		$("mkb-takip").hidden = !takipVar;
@@ -4000,7 +4054,7 @@ ${window.miniakent802 ? `<div class="ust"><div class="serit"><span id="mkb-nufus
 		</script>
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"mainPack":"index-v202611290959.pck","fileSizes":{"index-v202611290959.pck":10138012,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index-v202611291603.pck":10325284,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"mainPack":"index-v202611291603.pck"};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
