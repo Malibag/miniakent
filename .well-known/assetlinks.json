@@ -1,0 +1,13 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "com.miniakent.app",
+    "sha256_cert_fingerprints": [
+      "04:0F:36:0B:A1:AA:44:24:0F:62:D3:EE:38:E2:D5:36:09:7E:98:52:CB:6F:3D:B2:26:D0:BB:CE:B7:45:7C:FE",
+      "BE:D0:F9:A7:0A:25:02:D8:DB:8D:74:65:E9:BD:AB:83:0C:29:58:04:F5:AA:95:7C:B9:E4:3C:8B:F6:C2:32:82",
+      "E0:B9:1B:F7:8D:F2:73:8F:EC:A2:BF:91:24:96:16:DA:42:AC:D2:A2:A2:84:98:B5:38:4F:FF:F3:66:18:E9:23",
+      "DB:D7:24:EA:8E:E8:7C:B9:30:0B:F7:18:DD:23:35:C3:87:0F:A4:FF:7F:31:5B:D6:A2:FF:C3:B7:21:DC:94:41"
+    ]
+  }
+}]
