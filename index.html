@@ -1,12 +1,14 @@
 <!DOCTYPE html>
 <html lang="tr">
 	<head>
+		<script>window.miniakent802 = true; window.miniakentUretim = true;</script>
 		<!-- Oyuncu sistemi canlıda (kullanıcı, 2026-11-11): yeni panel, giriş/kayıt, Kontrolü Al, kıyafet (kayıt yeri "kiyafet").
 		Test sayfası bu dosyadan üretilir; kendi ayarlarını (kiyafet_deneme, miniakentTest) bu betikten önce verir. -->
 		<script>window.miniakentKontrolDeneme = true; window.miniakentBeta = true; window.miniakentKiyafetYol = window.miniakentKiyafetYol || "kiyafet";
 		// Zamana bağlı yürüme (kullanıcı, 2026-11-26): test802'de VARSAYILAN AÇIK — ev-iş yolunda konum saatten hesaplanır,
 		// sekme arkaya düşüp dönünce kişi olması gereken yerde belirir. Kapatmak için ?zaman=0. Canlı sitede kapalı.
-		try { window.miniakentZamanYurume = new URLSearchParams(location.search).get("zaman") !== "0" && !!window.miniakent802; } catch (e) {}
+		// Beta (v16 / 0.2.5, window.miniakentUretim): uygulamada zamana bağlı yürüme yok, betada da kapalı.
+		try { window.miniakentZamanYurume = new URLSearchParams(location.search).get("zaman") !== "0" && !!window.miniakent802 && !window.miniakentUretim; } catch (e) {}
 		// 1. Sezon anahtarı (kullanıcı, 2026-11-26): Panel'in içeriği ile ev ve iş ilanları CANLIDA GÖRÜNMEZ, 1. Sezon
 		// başlayınca açılır; duygu durumu ve etkinlikler bu anahtara bağlı değildir. Şimdilik yalnız test802'de açık
 		// (?sezon=0 kapatır, ?sezon=1 açar).
@@ -684,13 +686,13 @@ try {
 			? set(ref(db, "dans/" + anahtar(karakter)), serverTimestamp()) : Promise.resolve();
 		// Etkinliğe katılanlar (kullanıcı, 2026-11-17; test sayfası): katilim/<ad anahtarı> = {y, b, d}; herkes okur, oyun
 		// karakteri her ekranda o etkinliğe götürür (scripts/durum.gd)
-		if (window.miniakentTest) onValue(ref(db, V8 + "katilim"), (s) => {
+		if (window.miniakentTest || window.miniakentUretim) onValue(ref(db, V8 + "katilim"), (s) => {
 			window.miniakentKatilimAkis = JSON.stringify(s.val() || {});
 			window.miniakentKatilimSurum = (window.miniakentKatilimSurum || 0) + 1;
 		}, (e) => console.warn("katilim", e));
 		// Jetski sürüşü (kullanıcı, 2026-11-19; test sayfası): sürerken oyun saniyede 4 kez yazar, bitince siler;
 		// jetski_surus/<ad anahtarı> = {x, z, y, h, d, t}; herkes okur, başka ekranlarda aynı sürüş (scripts/surus.gd)
-		if (window.miniakentTest) {
+		if (window.miniakentTest || window.miniakentUretim) {
 			window.miniakentSurusYaz = (j) => karakter && auth.currentUser
 				? set(ref(db, V8 + "jetski_surus/" + anahtar(karakter)), j ? Object.assign(JSON.parse(j), { t: serverTimestamp() }) : null)
 					.catch((e) => console.warn("surus", e)) : Promise.resolve();
@@ -945,8 +947,9 @@ try {
 			};
 		};
 		const ekonomiAc = async (uid) => {
-			let izinli = false;
-			try { izinli = (await get(ref(db, "ekonomi_izin/" + uid))).val() === true; } catch (e) {}
+			// Beta (v16): uygulamadaki gibi karakteri olan herkes (resident_ui.gd _eko_acik, Bayrak.uretim)
+			let izinli = !!window.miniakentUretim;
+			if (!izinli) try { izinli = (await get(ref(db, "ekonomi_izin/" + uid))).val() === true; } catch (e) {}
 			window.miniakentEkonomi = izinli;
 			if (!izinli || !karakter) return;
 			if (!V8) set(ref(db, "ustalik/" + anahtar(karakter) + "/" + ayGun(miniakentSimdi())), true).catch((e) => console.warn("ustalik", e));
@@ -1032,7 +1035,7 @@ try {
 						if (karakter) dogrulandi();
 					}
 					if (karakter && !sayildi) { sayildi = true; seriSay(u.uid); }
-					if (window.miniakentTest && karakter && !ekoBakildi) { ekoBakildi = true; ekonomiAc(u.uid); }
+					if ((window.miniakentTest || window.miniakentUretim) && karakter && !ekoBakildi) { ekoBakildi = true; ekonomiAc(u.uid); }
 					oturum();
 					sehirde();
 				}, (e) => console.warn("oyuncu", e));
@@ -1621,11 +1624,14 @@ try {
 			}
 		};
 		window.miniakentAyril = () => fa.signOut(auth);
-		// beta kartlarındaki tik: "lacivert" (Premium), "sari" (Instagram'la doğrulanmış) ya da ""
+		// beta kartlarındaki tik: "lacivert" (Premium), "sari" (Instagram'la doğrulanmış), "yesil" (uygulamadan kayıtlı,
+		// Instagram bağlantısı yok — kisi/<ad>; kullanıcı, 2026-11-29) ya da ""
 		window.miniakentRozet = async (h) => {
 			const k = anahtar(h);
-			const [s, p] = await Promise.all([get(ref(db, "sahip/" + k)), get(ref(db, "premium/" + k))]);
-			return p.val() === true ? "lacivert" : s.exists() ? "sari" : "";
+			const [s, p, ki] = await Promise.all([get(ref(db, "sahip/" + k)), get(ref(db, "premium/" + k)), get(ref(db, "kisi/" + k))]);
+			if (p.val() === true) return "lacivert";
+			if (!s.exists()) return "";
+			return ki.exists() && ki.child("ig").val() !== true ? "yesil" : "sari";
 		};
 	}
 } catch (e) {
@@ -2028,6 +2034,7 @@ body.mk-foto #mk-cerez, body.mk-foto #kontrol, body.mk-foto #yk-ilk, body.mk-fot
 #mkb .tik { display: inline-grid; place-items: center; width: 18px; height: 18px; margin-left: 5px; border-radius: 50%; vertical-align: -2px; }
 #mkb .tik svg { width: 11px; height: 11px; }
 #mkb .tik.sari { background: #f2c230; color: #162132; }
+#mkb .tik.yesil { background: #2fa35a; color: #162132; }   /* uygulamadan kayıtlı (kullanıcı, 2026-11-29) */
 #mkb .tik.lacivert { background: #162132; color: #fbe9cb; box-shadow: 0 0 0 1.5px #fbe9cb; }
 /* tanıtım: karakter ilk bağlandığında bir kez */
 #mkb .tanitim { position: absolute; inset: 0; z-index: 11; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(11,18,32,.55); pointer-events: auto; }
@@ -2323,7 +2330,7 @@ body.gece #mkb .ikili .hayir, body.gece #mkb .sekmeler button { border-color: va
 	kok.hidden = true;
 	kok.innerHTML = `
 ${window.miniakent802 ? `<div class="ust"><div class="serit"><span id="mkb-nufus"></span>${window.miniakentSezon1 ? "" : `<span class="saat" id="mkb-saat"></span>`}</div>${window.miniakentSezon1 ? `
-	<button class="serit panelk" id="mkb-panel-ac"><b>Panel</b><span class="rozet" id="mkb-panel-sayi" hidden></span></button>
+	<button class="serit panelk" id="mkb-panel-ac"${window.miniakentUretim ? " hidden" : ""}><b>Panel</b><span class="rozet" id="mkb-panel-sayi" hidden></span></button>
 	<div class="serit saatk"><span class="saat" id="mkb-saat"></span></div>` : ""}</div>
 <button class="yuvarlak favori-alt" id="mkb-favori" aria-label="Favoriler" aria-expanded="false">${SVG.yildiz}</button>
 <button class="yuvarlak disli-alt" id="mkb-disli" aria-label="Profil" aria-expanded="false">${SVG.kisi}</button>
@@ -2425,7 +2432,10 @@ ${window.miniakent802 ? `<div class="ust"><div class="serit"><span id="mkb-nufus
 	document.body.appendChild(kok);
 	const $ = (id) => document.getElementById(id);
 	// yeni Karakterim düzeni yalnız test sayfasında (kullanıcı, 2026-11-17)
-	const YENI = !!window.miniakentTest;
+	// Beta (v16 / 0.2.5; window.miniakentUretim): uygulamadaki üretim düzeni (scripts/ana_ekran.gd Bayrak.uretim, kullanıcı
+	// 2026-11-29): Panel, Durum, İlanlar, uzmanlık, Geçici/Kadrolu rozeti ve fazla mesai yok; etkinlikler ücretsiz.
+	const U = !!window.miniakentUretim;
+	const YENI = !!window.miniakentTest || U;
 	if (YENI) {
 		kok.classList.add("yeni");
 		const ilk = document.querySelector("#mkb-ray .sekme");
@@ -2529,8 +2539,11 @@ ${window.miniakent802 ? `<div class="ust"><div class="serit"><span id="mkb-nufus
 	// adın yanındaki tik: Instagram'la doğrulanmış sarı, Premium lacivert; başkalarınınki Firebase'den bir kez sorulur
 	const rozetler = {};
 	function rozet(h) {
-		// başlangıç sürümü (kullanıcı, 2026-11-09): Premium yok, doğrulanmış herkes sarı tik
-		return h === karakter || rozetler[h] ? `<i class="tik sari" title="Instagram onaylı">${SVG.tik}</i>` : "";
+		// başlangıç sürümü (kullanıcı, 2026-11-09): Premium yok, doğrulanmış herkes sarı tik; uygulamadan kayıtlı yeşil (2026-11-29)
+		if (h === karakter) rozetGetir(h);
+		const r = rozetler[h];
+		if (!(h === karakter || r)) return "";
+		return r === "yesil" ? `<i class="tik yesil" title="Uygulamadan kayıtlı">${SVG.tik}</i>` : `<i class="tik sari" title="Instagram onaylı">${SVG.tik}</i>`;
 	}
 	function rozetGetir(h) {
 		if (h in rozetler || typeof window.miniakentRozet !== "function") return;
@@ -2563,7 +2576,7 @@ ${window.miniakent802 ? `<div class="ust"><div class="serit"><span id="mkb-nufus
 			: mesai(secilen && secilen.handle === k.handle ? secilen.bas : null, true);
 		return `<button class="kim" data-takip="${esc(k.handle)}" style="border:0;background:none;padding:0;text-align:left">
 				<span class="avatar">${esc(k.handle.replace(/^@/, "").charAt(0).toUpperCase())}</span><div>
-				<b>${esc(k.handle)}${rozet(k.handle)}</b><span>${S8 ? meslekCip(k.handle, k.meslek) : esc(k.meslek)}${k.yer && !kadrosu(k.handle) ? " · " + esc(k.yer.split(" · ")[0]) : ""}</span><span>${esc(k.ev)}</span></div></button>
+				<b>${esc(k.handle)}${rozet(k.handle)}</b><span>${S8 && !U ? meslekCip(k.handle, k.meslek) : esc(k.meslek)}${k.yer && !kadrosu(k.handle) ? " · " + esc(k.yer.split(" · ")[0]) : ""}</span><span>${esc(k.ev)}</span></div></button>
 			<span class="durum ${iste ? "" : "evde"}">${esc(dy)}</span>
 			<div class="kutu"><div class="gosterge"><span>Mesai</span>${ada(m.oran)}<span class="kucuk">${m.yazi}</span></div></div>`;
 	}
@@ -2840,6 +2853,45 @@ ${window.miniakent802 ? `<div class="ust"><div class="serit"><span id="mkb-nufus
 		}
 		return h;
 	}
+	// Beta (v16): Etkinlikler uygulamadaki üretim düzeniyle (ana_ekran.gd _etkinlik_ciz, Bayrak.uretim; kullanıcı 2026-11-29):
+	// dört yer, hepsi ücretsiz, enerji/huzur yazılmaz, izin yok; Boğulmaya git, Girlband Ol ve halka seçimi aynı satır
+	// düzeninde; Jetski tek satır, binince "Parkur mu, Serbest mi?" sorulur.
+	function etkinlikUretim(d, adi, iste) {
+		const satir = (ad, sag, dugme) => `<div class="etk-s"><div class="ad">${ad}</div><span class="fiyat">${sag}</span>${dugme}</div>`;
+		let h = "";
+		if (d.aktif) {
+			const a = d.aktif, sur = a.asama === "suruyor";
+			const as = a.asama === "yol" ? "Yolda" : a.asama === "bekliyor" ? `Kalkışı bekliyor · ${a.kalan} sn`
+				: a.asama === "soru" ? "Parkur mu, Serbest mi?" : `Katılıyor · ${Math.max(1, Math.ceil(a.kalan / 60))} dakika kaldı`;
+			h += `<div class="etk-s"><div class="ad">${esc(adi(a.id))}<small>${as}</small></div>
+				${a.asama === "soru" ? `<button data-jskip="1">Parkur</button><button data-jskip="0">Serbest</button>` : ""}
+				<button data-etkvazgec="1">${sur ? "Çık" : "Vazgeç"}</button></div>`;
+		} else if (d.serbest) h += `<p class="bilgi">${esc(d.serbest)}: şu an etkinliğe gidemezsin.</p>`;
+		const kapali = !!d.serbest || !!d.aktif;
+		h += `<div class="etk-l">${d.yerler.map((y) => `<div class="etk-s"><div class="ad">${esc(y.ad)}<small>${esc(y.alt)}</small></div>
+			<span class="fiyat">${y.ucret ? papel(y.ucret) : "Ücretsiz"}</span>
+			<button data-etk="${y.id}|0" ${kapali || !y.yeter ? "disabled" : ""}>Yürü</button><button class="koyu" data-etk="${y.id}|1" ${kapali || !y.taksi ? "disabled" : ""}>Taksi</button></div>`).join("")}`;
+		h += satir("Boğulmaya git", "Ücretsiz", `<button data-bogul="1" ${iste ? "disabled" : ""}>Git</button>`);
+		h += satir("Girlband Ol", "Ücretsiz", `<button data-girlband="1" ${iste ? "disabled" : ""}>Git</button>`);
+		if (karakter && typeof window.miniakentHalkaSec === "function" && halkaSimdi() < HALKA_OY_BIT) {
+			const k = HALKA_LIDER.includes(String(karakter).toLowerCase()) ? " disabled" : "";
+			h += satir("Sarı Halka", "Ücretsiz", `<button data-halka="s"${k}>Seç</button>`) + satir("Beyaz Halka", "Ücretsiz", `<button data-halka="b"${k}>Seç</button>`);
+		}
+		h += `</div>`;
+		if (T8) h += parkurKutu();
+		return h + `<p class="bilgi">Bir etkinlik 1 oyun saati sürer.</p>`;
+	}
+	// Jetski Parkur/Serbest sorusu (beta): uygulamadaki gibi açılır pencere; seçilmezse oyun bir dakikada Serbest seçer (durum.gd)
+	let jsSoruldu = false;
+	function jetskiSor() {
+		const a = U && bilgi && bilgi.durum && bilgi.durum.aktif, soru = !!(a && a.asama === "soru");
+		if (!soru) { jsSoruldu = false; return; }
+		if (jsSoruldu || !$("mkb-onay").hidden || typeof window.miniakentJetskiKip !== "function") return;
+		jsSoruldu = true;
+		onay802("Jetski", "Parkur mu, Serbest mi?", "Parkur", false, () => window.miniakentJetskiKip(true));
+		bekleyen.h802 = () => window.miniakentJetskiKip(false);
+		$("mkb-vazgec").textContent = "Serbest";
+	}
 	function onay802(baslik, yazi, dugme, kapali, f) {
 		bekleyen = { f802: f };
 		$("mkb-onay-baslik").textContent = baslik;
@@ -2855,7 +2907,8 @@ ${window.miniakent802 ? `<div class="ust"><div class="serit"><span id="mkb-nufus
 		/(?<!\p{L})pu[sş]t(?!\p{L})/giu, /(?<!\p{L})am[kq](?!\p{L})/giu, /(?<!\p{L})aq(?!\p{L})/giu, /dalyarak\S*/giu, /(?<!\p{L})ta[sş]ak\S*/giu];
 	const suzgec = (m) => KUFUR.reduce((a, r) => a.replace(r, (w) => "*".repeat(w.length)), String(m || ""));
 	function altMenu() {
-		const m = [["durum", "Durum", MENU_SVG.durum], ["gorunus", "Görünüş", SVG.gorunus], ["finans", "Finans", MENU_SVG.para], ["ilan", "İlanlar", MENU_SVG.ilan]];
+		const m = U ? [["gorunus", "Görünüş", SVG.gorunus], ["finans", "Finans", MENU_SVG.para]]   // beta: uygulamadaki gibi (ana_ekran.gd)
+			: [["durum", "Durum", MENU_SVG.durum], ["gorunus", "Görünüş", SVG.gorunus], ["finans", "Finans", MENU_SVG.para], ["ilan", "İlanlar", MENU_SVG.ilan]];
 		// Panel üst satıra taşındı (kullanıcı, 2026-11-25): alt menüde yok
 		return `<nav class="amenu">${m.map((x) => `<button data-menu="${x[0]}" aria-selected="${sayfaAd === x[0]}">${x[2]}<span>${x[1]}</span></button>`).join("")}
 			<button class="etk" data-menu="etkinlik" aria-selected="${sayfaAd === "etkinlik"}">Etkinlikler</button></nav>`;
@@ -2924,14 +2977,15 @@ ${window.miniakent802 ? `<div class="ust"><div class="serit"><span id="mkb-nufus
 			const yerK = (et, ad, veri) => `<button class="k-k" ${veri}><span class="etiket">${et}</span><b>${esc(ad || "—")}</b></button>`;
 			let h = `<div class="k-ust"><span class="durum ${iste ? "" : "evde"}">${esc(dy)}</span>${ada(m.oran)}<span class="kucuk">${m.yazi}</span></div>`;
 			if (window.miniakentEkonomi && e) h += `<div class="k-uc">${kk(e.bakiye < 0 ? "Borç" : "Bakiye", sayi(Math.round(Math.abs(e.bakiye || 0))), "papel")}${kk("Bu ay maaş", sayi(Math.round(e.maas || 0)), "papel")}${kk("Kıdem", ekoYuzde(e.kidem), "maaşa ek")}</div>`;
-			if (S8) h += `<div>${meslekCip(karakter, bilgi && bilgi.meslek)}</div>`;   // "Doktor · Geçici" / "· Kadrolu" (802)
+			if (S8 && !U) h += `<div>${meslekCip(karakter, bilgi && bilgi.meslek)}</div>`;   // "Doktor · Geçici" / "· Kadrolu" (802)
 			h += `<div class="k-iki">${isAd ? yerK("İş", isAd, `data-kendiis="1"`) : ""}${yerK("Ev", evAd, `data-kendiev="1"`)}</div>`;
 			if (!window.miniakentEkonomi || !e) return h + `<p class="bilgi">Finans bilgileri bu hesap için açık değil.</p>`;
 			const ek = [["Fazla mesai kazancı", e.fazla], ["Etkinlik ve taksi", e.etkinlik], ["Hastane", e.hastane], ["İzin / hastane kesintisi", e.kesinti]].filter((x) => x[1]);
 			h += `<button class="k-ac" data-ayrinti="1"><span>Bu ayın ayrıntısı</span><span>${ayrintiAcik ? "▴" : "▾"}</span></button>`;
 			if (ayrintiAcik) h += `<div class="kutu"><div class="satir"><span>Vergi</span><b>${papel(e.vergi)}</b></div><div class="satir"><span>Geçim</span><b>${papel(e.gecim)}</b></div>
-				<div class="satir"><span>Kira</span><b>${papel(e.kira)}</b></div><div class="satir"><span>${S8 ? "Uzmanlık" : "Ustalık"}</span><b>${ekoYuzde(e.ustalik)}</b></div>
+				<div class="satir"><span>Kira</span><b>${papel(e.kira)}</b></div>${U ? "" : `<div class="satir"><span>${S8 ? "Uzmanlık" : "Ustalık"}</span><b>${ekoYuzde(e.ustalik)}</b></div>`}
 				${ek.map((x) => `<div class="satir"><span>${x[0]}</span><b>${papel(x[1])}</b></div>`).join("")}</div>`;
+			if (U) return h;   // beta: Finans yalnız bakılır, fazla mesai yok (uygulamadaki gibi)
 			const d = dur();
 			if (d) {   // fazla mesai (kullanıcı, 2026-11-17): hafta içi mesaiden sonra en çok 2, tatil günü en çok 4 saat; saatlik ücretin 1,5 katı
 				const f = d.fazla, sec = (n, s, a, b2) => `<button class="${s === n ? "secili" : ""}" data-fmsec="${a}|${b2}">${n ? n + " saat" : "Yok"}</button>`;
@@ -2955,6 +3009,7 @@ ${window.miniakent802 ? `<div class="ust"><div class="serit"><span id="mkb-nufus
 			if (!d) return DURUM_YOK;
 			const adi = (id) => (d.yerler.find((y) => y.id === id) || {}).ad || id;
 			const iste = durumYazi()[1];
+			if (U) return etkinlikUretim(d, adi, iste);
 			// "Girlband Ol" (kullanıcı, 2026-11-19): Boğulmaya git'in altında, yanlışlıkla basılmasın diye arada boşluk
 			let h = `<div class="etk-ust"><button class="kucuk-d" data-bogul="1" ${iste ? "disabled" : ""}>Boğulmaya git</button>
 				<button class="kucuk-d" data-girlband="1" ${gbKapali(iste) ? "disabled" : ""}>Girlband Ol</button></div>${halkaDugme(karakter)}`;
@@ -3042,6 +3097,7 @@ ${window.miniakent802 ? `<div class="ust"><div class="serit"><span id="mkb-nufus
 	if (sonSekme === "panel") sonSekme = "durum";   // Panel ayrı bölüm (kullanıcı, 2026-11-25): kişi kartı Panel'de açılmaz
 	function ac(ad) {
 		if (YENI && ad === "kisi") ad = sonSekme;
+		if (U && ["durum", "ilan", "panel"].includes(ad)) ad = "finans";   // beta: uygulamadaki gibi bu bölümler yok
 		if (["durum", "gorunus", "finans", "ilan", "etkinlik"].includes(ad)) {   // Panel hatırlanmaz (kullanıcı, 2026-11-25)
 			sonSekme = ad;
 			try { localStorage.setItem("mkb_sekme", ad); } catch (e) {}
@@ -3632,6 +3688,7 @@ ${window.miniakent802 ? `<div class="ust"><div class="serit"><span id="mkb-nufus
 			window.minikentSearch && window.minikentSearch(karakter);
 		}
 		else if (d.etkvazgec) window.miniakentEtkinlikVazgec && window.miniakentEtkinlikVazgec();
+		else if (d.jskip) window.miniakentJetskiKip && window.miniakentJetskiKip(d.jskip === "1");   // beta: Jetski Parkur/Serbest
 		else if (d.izinal) window.miniakentIzin && window.miniakentIzin();
 		else if (d.kendiev || d.kendiis) {   // kendi evine / iş yerine git (önce kendi karakteri seçilir)
 			window.miniakentTakip && window.miniakentTakip(karakter);
@@ -3693,10 +3750,15 @@ ${window.miniakent802 ? `<div class="ust"><div class="serit"><span id="mkb-nufus
 		$("mkb-ode").textContent = "Öde";
 		$("mkb-onay").hidden = false;
 	}
-	$("mkb-vazgec").addEventListener("click", () => { $("mkb-onay").hidden = true; });
+	$("mkb-vazgec").addEventListener("click", () => {
+		$("mkb-onay").hidden = true;
+		$("mkb-vazgec").textContent = "Vazgeç";
+		if (bekleyen && bekleyen.h802) { bekleyen.h802(); bekleyen = null; setTimeout(ciz, 300); }   // beta: Jetski "Serbest"
+	});
 	$("mkb-ode").addEventListener("click", () => {
 		if (bekleyen && bekleyen.f802) {   // Test802: başvuru / kurs
 			$("mkb-onay").hidden = true;
+			$("mkb-vazgec").textContent = "Vazgeç";
 			Promise.resolve(bekleyen.f802()).then(() => setTimeout(ciz, 300)).catch((e) => console.warn("802", e));
 			return;
 		}
@@ -4046,6 +4108,7 @@ ${window.miniakent802 ? `<div class="ust"><div class="serit"><span id="mkb-nufus
 			sonBilgi = b; sonDk = dk; son802 = window.m802Surum;   // Test802 kayıtları değişince de
 			if (favoriAcik) favoriCiz();   // favori listesi hesaptan gelir (kullanıcı, 2026-11-25)
 			bilgi = window.miniakentKarakterBilgi || null;
+			jetskiSor();
 			if (sayfaAd && $("mkb-onay").hidden && sayfaAd !== "gorunus") ciz();
 		}
 	}, 500);
@@ -4054,7 +4117,7 @@ ${window.miniakent802 ? `<div class="ust"><div class="serit"><span id="mkb-nufus
 		</script>
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index-v202611291603.pck":10325284,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"mainPack":"index-v202611291603.pck"};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index-v202612040940.pck":10415664,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"mainPack":"index-v202612040940.pck"};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
