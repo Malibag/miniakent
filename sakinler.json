@@ -157414,12 +157414,12 @@
    "home": "Balıkçı Koyu No 8",
    "home_from": 1794204000,
    "job": [
-    "Paketleme Görevlisi",
-    "Miniakent Gıda Ürünleri Fabrikası · Balıkçı Koyu",
-    "shop",
-    "gida_fabrika"
+    "Mimar",
+    "Miniakent Mimarlık Atölyesi · Miniakent Plaza, Kat 5",
+    "office",
+    "plaza"
    ],
-   "wp": "gida_fabrika",
+   "wp": "mimarlik",
    "hobby": "Balık tutmak",
    "queue": 0,
    "left": 0,
@@ -167341,8 +167341,14 @@
    "handle": "@ayse.karagenc",
    "arrive": 1794348120,
    "move": 1794376800,
-   "home": "Batı Banliyö F Blok, Daire 53",
+   "home": "Kıyı Caddesi No 6, Daire 1",
    "home_from": 1794376800,
+   "eski_ev": [
+    [
+     "Batı Banliyö F Blok, Daire 53",
+     1796559000
+    ]
+   ],
    "job": [
     "Mimar",
     "Miniakent Mimarlık Atölyesi · Miniakent Plaza, Kat 5",
