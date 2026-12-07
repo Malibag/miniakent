@@ -1,8 +1,8 @@
 {
  "elektrik_yok": false,
- "updated": 1796601623,
+ "updated": 1796684427,
  "trains": [
-  1796601600
+  1796684400
  ],
  "residents": [
   {
@@ -7571,27 +7571,6 @@
    ]
   },
   {
-   "handle": "@fmkaban",
-   "arrive": 1792702800,
-   "move": 1792735200,
-   "home": "Yasemin Sokağı No 4, Daire 2",
-   "home_from": 1792821600,
-   "job": [
-    "Spor Salonu Resepsiyonisti",
-    "Miniakent Spor Salonu · Miniakent Plaza, Kat 1",
-    "office",
-    "plaza"
-   ],
-   "wp": "spor",
-   "hobby": "Bisiklete binmek",
-   "queue": 0,
-   "left": 0,
-   "look": [
-    3,
-    0
-   ]
-  },
-  {
    "handle": "@e.cagan_o",
    "arrive": 1792702800,
    "move": 1792735200,
@@ -8693,27 +8672,6 @@
    ]
   },
   {
-   "handle": "@ard4.l35",
-   "arrive": 1792702800,
-   "move": 1792735200,
-   "home": "Zeytin Sokağı No 3, Daire 11",
-   "home_from": 1792735200,
-   "job": [
-    "Forklift Operatörü",
-    "Miniakent Fabrikası 1 · Sanayi Bölgesi",
-    "shop",
-    "fabrika_a"
-   ],
-   "wp": "fabrika_a",
-   "hobby": "Kuşları izlemek",
-   "queue": 0,
-   "left": 0,
-   "look": [
-    0,
-    0
-   ]
-  },
-  {
    "handle": "@muhtesemyuzucu",
    "arrive": 1792702800,
    "move": 1792735200,
@@ -8879,27 +8837,6 @@
    "look": [
     2,
     1
-   ]
-  },
-  {
-   "handle": "@yigithamzzaakmrc",
-   "arrive": 1792702800,
-   "move": 1792735200,
-   "home": "Zeytin Sokağı No 1, Daire 9",
-   "home_from": 1792735200,
-   "job": [
-    "Çöp Toplama Görevlisi",
-    "Miniakent Belediyesi",
-    "none",
-    ""
-   ],
-   "wp": "sehir",
-   "hobby": "Yemek yapmak",
-   "queue": 0,
-   "left": 0,
-   "look": [
-    3,
-    0
    ]
   },
   {
@@ -19116,23 +19053,6 @@
    ],
    "wp": "tasarim",
    "hobby": "Balık tutmak",
-   "queue": 0,
-   "left": 0
-  },
-  {
-   "handle": "@tuarcys",
-   "arrive": 1792796820,
-   "move": 1792821600,
-   "home": "Lavanta Sokağı No 1, Daire 7",
-   "home_from": 1792821600,
-   "job": [
-    "Kokoreççi",
-    "Kokariç · Batı Mahallesi Sahili",
-    "area",
-    "kokorec"
-   ],
-   "wp": "",
-   "hobby": "Bahçe işleri",
    "queue": 0,
    "left": 0
   },
@@ -31264,7 +31184,7 @@
    ]
   },
   {
-   "handle": "@bisikletci_dinazor",
+   "handle": "@kanuni.sultan.suleyman_online",
    "arrive": 1792898400,
    "move": 1792908000,
    "home": "Doğu Banliyö B Blok, Daire 59",
@@ -31280,8 +31200,8 @@
    "queue": 0,
    "left": 0,
    "look": [
-    3,
-    0
+    2,
+    1
    ]
   },
   {
@@ -33175,27 +33095,6 @@
    ]
   },
   {
-   "handle": "@berserk_3458",
-   "arrive": 1792898400,
-   "move": 1792908000,
-   "home": "Doğu Banliyö C Blok, Daire 52",
-   "home_from": 1792908000,
-   "job": [
-    "Kalite Kontrol Uzmanı",
-    "Miniakent Fabrikası 2 · Sanayi Bölgesi",
-    "shop",
-    "fabrika_b"
-   ],
-   "wp": "fabrika_b",
-   "hobby": "Yemek yapmak",
-   "queue": 0,
-   "left": 0,
-   "look": [
-    4,
-    0
-   ]
-  },
-  {
    "handle": "@osman.1slamoglu",
    "arrive": 1792898400,
    "move": 1792908000,
@@ -34957,27 +34856,6 @@
    "look": [
     1,
     1
-   ]
-  },
-  {
-   "handle": "@mami7x7w",
-   "arrive": 1792898400,
-   "move": 1792908000,
-   "home": "Doğu Banliyö D Blok, Daire 16",
-   "home_from": 1792908000,
-   "job": [
-    "Gümrük Memuru",
-    "Miniakent Limanı",
-    "area",
-    "liman"
-   ],
-   "wp": "liman",
-   "hobby": "Uçurtma uçurmak",
-   "queue": 0,
-   "left": 0,
-   "look": [
-    0,
-    0
    ]
   },
   {
@@ -38782,7 +38660,7 @@
    ]
   },
   {
-   "handle": "@ravzaa.ktukk_",
+   "handle": "@ravzss.rn0_",
    "arrive": 1792898400,
    "move": 1792908000,
    "home": "Doğu Banliyö F Blok, Daire 5",
@@ -38905,27 +38783,6 @@
    "look": [
     3,
     0
-   ]
-  },
-  {
-   "handle": "@aysimosskoo_15",
-   "arrive": 1792898400,
-   "move": 1792908000,
-   "home": "Doğu Banliyö F Blok, Daire 17",
-   "home_from": 1792908000,
-   "job": [
-    "Depo Görevlisi",
-    "Miniakent Limanı",
-    "area",
-    "liman"
-   ],
-   "wp": "liman",
-   "hobby": "Resim yapmak",
-   "queue": 0,
-   "left": 0,
-   "look": [
-    1,
-    1
    ]
   },
   {
@@ -44168,23 +44025,6 @@
    ],
    "wp": "arge",
    "hobby": "Gitar çalmak",
-   "queue": 0,
-   "left": 0
-  },
-  {
-   "handle": "@beyyzsss_",
-   "arrive": 1792971000,
-   "move": 1792994400,
-   "home": "Doğu Banliyö A Blok, Daire 73",
-   "home_from": 1792994400,
-   "job": [
-    "Rehber Öğretmen",
-    "Miniakent Dershanesi · Miniakent Plaza 2, Kat 6",
-    "office",
-    "plaza2"
-   ],
-   "wp": "dershane",
-   "hobby": "Yüzmek",
    "queue": 0,
    "left": 0
   },
@@ -54502,7 +54342,11 @@
    "wp": "sigorta",
    "hobby": "Fotoğraf çekmek",
    "queue": 0,
-   "left": 0
+   "left": 0,
+   "look": [
+    1,
+    1
+   ]
   },
   {
    "handle": "@ervaaltuner",
@@ -55099,44 +54943,6 @@
     1,
     1
    ]
-  },
-  {
-   "handle": "@mert92589",
-   "arrive": 1792971000,
-   "move": 1792994400,
-   "home": "Balıkçı Koyu No 9",
-   "home_from": 1792994400,
-   "job": [
-    "Balıkçı",
-    "Miniakent Balıkçı Kooperatifi · Balıkçı Koyu",
-    "boat",
-    "5"
-   ],
-   "wp": "koy",
-   "hobby": "Bahçe işleri",
-   "queue": 0,
-   "left": 0,
-   "look": [
-    4,
-    0
-   ]
-  },
-  {
-   "handle": "@dokanw",
-   "arrive": 1792971000,
-   "move": 1792994400,
-   "home": "Doğu Banliyö C Blok, Daire 81",
-   "home_from": 1792994400,
-   "job": [
-    "Gişe Görevlisi",
-    "Miniakent Bankası",
-    "office",
-    "banka"
-   ],
-   "wp": "banka",
-   "hobby": "Yemek yapmak",
-   "queue": 0,
-   "left": 0
   },
   {
    "handle": "@barutt.ncfz",
@@ -61151,7 +60957,7 @@
    ]
   },
   {
-   "handle": "@kurtsevmiyorum_37",
+   "handle": "@eefee_37",
    "arrive": 1793061000,
    "move": 1793080800,
    "home": "Doğu Banliyö D Blok, Daire 59",
@@ -66285,27 +66091,6 @@
    "left": 0
   },
   {
-   "handle": "@erenbugra6",
-   "arrive": 1793136600,
-   "move": 1793167200,
-   "home": "Doğu Banliyö E Blok, Daire 37",
-   "home_from": 1793167200,
-   "job": [
-    "3B Sanatçı",
-    "Miniakent Oyun Stüdyosu · Miniakent Plaza 2, Kat 5",
-    "office",
-    "plaza2"
-   ],
-   "wp": "oyun",
-   "hobby": "Bahçe işleri",
-   "queue": 0,
-   "left": 0,
-   "look": [
-    3,
-    0
-   ]
-  },
-  {
    "handle": "@warqieax3",
    "arrive": 1793136600,
    "move": 1793167200,
@@ -67930,7 +67715,11 @@
    "wp": "saglik",
    "hobby": "Bahçe işleri",
    "queue": 0,
-   "left": 0
+   "left": 0,
+   "look": [
+    1,
+    1
+   ]
   },
   {
    "handle": "@bwetusq",
@@ -70214,27 +70003,6 @@
    ]
   },
   {
-   "handle": "@ozanoguz2025",
-   "arrive": 1793136600,
-   "move": 1793167200,
-   "home": "Doğu Banliyö F Blok, Daire 7",
-   "home_from": 1793167200,
-   "job": [
-    "Sigorta Uzmanı",
-    "Miniakent Sigorta A.Ş. · Miniakent Plaza 2, Kat 2",
-    "office",
-    "plaza2"
-   ],
-   "wp": "sigorta",
-   "hobby": "Yemek yapmak",
-   "queue": 0,
-   "left": 0,
-   "look": [
-    0,
-    0
-   ]
-  },
-  {
    "handle": "@doruk.the.gul",
    "arrive": 1793136600,
    "move": 1793167200,
@@ -70955,23 +70723,6 @@
    "left": 0
   },
   {
-   "handle": "@acss02_",
-   "arrive": 1793228400,
-   "move": 1793253600,
-   "home": "Doğu Banliyö C Blok, Daire 48",
-   "home_from": 1793253600,
-   "job": [
-    "İç Mimar",
-    "Miniakent Mimarlık Atölyesi · Miniakent Plaza, Kat 5",
-    "office",
-    "plaza"
-   ],
-   "wp": "mimarlik",
-   "hobby": "Fotoğraf çekmek",
-   "queue": 0,
-   "left": 0
-  },
-  {
    "handle": "@buradasokaklarfazlacadar1",
    "arrive": 1793228400,
    "move": 1793253600,
@@ -71478,27 +71229,6 @@
    "hobby": "Balık tutmak",
    "queue": 0,
    "left": 0
-  },
-  {
-   "handle": "@h_sena.tprk",
-   "arrive": 1793228400,
-   "move": 1793253600,
-   "home": "Kıyı Caddesi No 8, Daire 3",
-   "home_from": 1793297956,
-   "job": [
-    "Öğretmen",
-    "Miniakent Koleji",
-    "shop",
-    "kolej"
-   ],
-   "wp": "kolej",
-   "hobby": "Bisiklete binmek",
-   "queue": 0,
-   "left": 0,
-   "look": [
-    1,
-    1
-   ]
   },
   {
    "handle": "@carryky8",
@@ -72309,7 +72039,7 @@
    ]
   },
   {
-   "handle": "@ichagrii",
+   "handle": "@lilmzrc",
    "arrive": 1793228400,
    "move": 1793253600,
    "home": "Doğu Banliyö F Blok, Daire 39",
@@ -74623,23 +74353,6 @@
     2,
     1
    ]
-  },
-  {
-   "handle": "@m.13804290",
-   "arrive": 1793228400,
-   "move": 1793253600,
-   "home": "Doğu Banliyö F Blok, Daire 91",
-   "home_from": 1793253600,
-   "job": [
-    "İş Analisti",
-    "Miniakent Danışmanlık · Miniakent Plaza 2, Kat 12",
-    "office",
-    "plaza2"
-   ],
-   "wp": "danismanlik",
-   "hobby": "Yüzmek",
-   "queue": 0,
-   "left": 0
   },
   {
    "handle": "@duruu.avcii",
@@ -80597,27 +80310,6 @@
    "left": 0,
    "look": [
     1,
-    1
-   ]
-  },
-  {
-   "handle": "@aysems_199",
-   "arrive": 1793323080,
-   "move": 1793340000,
-   "home": "Kıyı Caddesi No 2, Daire 3",
-   "home_from": 1793340000,
-   "job": [
-    "Muhasebeci",
-    "Miniakent Bankası",
-    "office",
-    "banka"
-   ],
-   "wp": "banka",
-   "hobby": "Bisiklete binmek",
-   "queue": 0,
-   "left": 0,
-   "look": [
-    2,
     1
    ]
   },
@@ -92652,27 +92344,6 @@
    "left": 0
   },
   {
-   "handle": "@eylukbaba",
-   "arrive": 1793484300,
-   "move": 1793512800,
-   "home": "Zeytin Sokağı No 5, Daire 34",
-   "home_from": 1793512800,
-   "job": [
-    "Oyun Tasarımcısı",
-    "Miniakent Oyun Stüdyosu · Miniakent Plaza 2, Kat 5",
-    "office",
-    "plaza2"
-   ],
-   "wp": "oyun",
-   "hobby": "Resim yapmak",
-   "queue": 0,
-   "left": 0,
-   "look": [
-    2,
-    1
-   ]
-  },
-  {
    "handle": "@hiraturkol24",
    "arrive": 1793484300,
    "move": 1793512800,
@@ -92889,27 +92560,6 @@
    "look": [
     4,
     0
-   ]
-  },
-  {
-   "handle": "@derincakiirr",
-   "arrive": 1793484300,
-   "move": 1793512800,
-   "home": "Akasya Sokağı No 2, Daire 27",
-   "home_from": 1793512800,
-   "job": [
-    "Sekreter",
-    "Miniakent Ticaret A.Ş. · Miniakent Plaza, Kat 10",
-    "office",
-    "plaza"
-   ],
-   "wp": "ticaret",
-   "hobby": "Yüzmek",
-   "queue": 0,
-   "left": 0,
-   "look": [
-    2,
-    1
    ]
   },
   {
@@ -102193,7 +101843,7 @@
    ]
   },
   {
-   "handle": "@zwyybebb",
+   "handle": "@zqyynep______________________",
    "arrive": 1793484300,
    "move": 1793512800,
    "home": "Doğu Banliyö H Blok, Daire 104",
@@ -105206,23 +104856,6 @@
    ]
   },
   {
-   "handle": "@djokeery__",
-   "arrive": 1793484300,
-   "move": 1793512800,
-   "home": "Doğu Banliyö J Blok, Daire 8",
-   "home_from": 1793512800,
-   "job": [
-    "Kredi Uzmanı",
-    "Miniakent Bankası",
-    "office",
-    "banka"
-   ],
-   "wp": "banka",
-   "hobby": "Resim yapmak",
-   "queue": 0,
-   "left": 0
-  },
-  {
    "handle": "@sillwsilly",
    "arrive": 1793484300,
    "move": 1793512800,
@@ -105602,7 +105235,7 @@
    ]
   },
   {
-   "handle": "@furkan_aci181",
+   "handle": "@garigalk_yemek_yap",
    "arrive": 1793484300,
    "move": 1793512800,
    "home": "Doğu Banliyö J Blok, Daire 16",
@@ -105775,7 +105408,7 @@
    ]
   },
   {
-   "handle": "@aydakrdzliva",
+   "handle": "@aylivszzr",
    "arrive": 1793484300,
    "move": 1793512800,
    "home": "Doğu Banliyö J Blok, Daire 19",
@@ -106091,27 +105724,6 @@
    ],
    "wp": "banka",
    "hobby": "Gitar çalmak",
-   "queue": 0,
-   "left": 0,
-   "look": [
-    2,
-    1
-   ]
-  },
-  {
-   "handle": "@aynur.akiinn",
-   "arrive": 1793484300,
-   "move": 1793512800,
-   "home": "Doğu Banliyö J Blok, Daire 23",
-   "home_from": 1793512800,
-   "job": [
-    "Muhasebeci",
-    "Miniakent Bankası",
-    "office",
-    "banka"
-   ],
-   "wp": "banka",
-   "hobby": "Kuşları izlemek",
    "queue": 0,
    "left": 0,
    "look": [
@@ -106978,27 +106590,6 @@
    "look": [
     0,
     0
-   ]
-  },
-  {
-   "handle": "@nargilehookahesadbaba",
-   "arrive": 1793484300,
-   "move": 1793512800,
-   "home": "Doğu Banliyö J Blok, Daire 37",
-   "home_from": 1793512800,
-   "job": [
-    "Kredi Uzmanı",
-    "Miniakent Bankası",
-    "office",
-    "banka"
-   ],
-   "wp": "banka",
-   "hobby": "Bahçe işleri",
-   "queue": 0,
-   "left": 0,
-   "look": [
-    2,
-    1
    ]
   },
   {
@@ -109763,23 +109354,6 @@
    "left": 0
   },
   {
-   "handle": "@lookpeach_thee",
-   "arrive": 1793570520,
-   "move": 1793599200,
-   "home": "Doğu Banliyö J Blok, Daire 67",
-   "home_from": 1793599200,
-   "job": [
-    "Temizlik Görevlisi",
-    "Miniakent Bankası",
-    "office",
-    "banka"
-   ],
-   "wp": "banka",
-   "hobby": "Resim yapmak",
-   "queue": 0,
-   "left": 0
-  },
-  {
    "handle": "@add_endd",
    "arrive": 1793570520,
    "move": 1793599200,
@@ -111900,7 +111474,7 @@
    ]
   },
   {
-   "handle": "@diyordilabbaroblxx",
+   "handle": "@diyordilabbarobloxx",
    "arrive": 1793570520,
    "move": 1793599200,
    "home": "Doğu Banliyö J Blok, Daire 102",
@@ -114130,7 +113704,7 @@
    ]
   },
   {
-   "handle": "@lokininsagdasagi",
+   "handle": "@tutsakkalmisbokcuvali",
    "arrive": 1793570520,
    "move": 1793599200,
    "home": "Doğu Banliyö E Blok, Daire 138",
@@ -115651,7 +115225,7 @@
    "left": 0
   },
   {
-   "handle": "@pastaci_rintaro",
+   "handle": "@baku_kesim",
    "arrive": 1793656800,
    "move": 1793685600,
    "home": "Doğu Banliyö A Blok, Daire 17",
@@ -116572,23 +116146,6 @@
     4,
     0
    ]
-  },
-  {
-   "handle": "@7xv1le",
-   "arrive": 1793656800,
-   "move": 1793685600,
-   "home": "Doğu Banliyö G Blok, Daire 8",
-   "home_from": 1793685600,
-   "job": [
-    "İş Güvenliği Uzmanı",
-    "Miniakent Limanı",
-    "area",
-    "liman"
-   ],
-   "wp": "liman",
-   "hobby": "Bahçe işleri",
-   "queue": 0,
-   "left": 0
   },
   {
    "handle": "@cahitars",
@@ -120555,27 +120112,6 @@
    ]
   },
   {
-   "handle": "@injicaan",
-   "arrive": 1793752260,
-   "move": 1793772000,
-   "home": "Doğu Banliyö J Blok, Daire 4",
-   "home_from": 1793772000,
-   "job": [
-    "Savcı",
-    "Miniakent Adliyesi",
-    "shop",
-    "adliye"
-   ],
-   "wp": "adliye",
-   "hobby": "Gitar çalmak",
-   "queue": 0,
-   "left": 0,
-   "look": [
-    1,
-    1
-   ]
-  },
-  {
    "handle": "@ineffablesso",
    "arrive": 1793752260,
    "move": 1793772000,
@@ -121322,7 +120858,7 @@
    "left": 0
   },
   {
-   "handle": "@cemredusmekuzeredikkatt",
+   "handle": "@isimsizizbizdebirileriyiz",
    "arrive": 1793752260,
    "move": 1793772000,
    "home": "Doğu Banliyö G Blok, Daire 34",
@@ -124566,7 +124102,7 @@
     "Balıkçı",
     "Miniakent Balıkçı Kooperatifi · Balıkçı Koyu",
     "boat",
-    "6"
+    "5"
    ],
    "wp": "koy",
    "hobby": "Yemek yapmak",
@@ -124747,7 +124283,7 @@
     "Balıkçı",
     "Miniakent Balıkçı Kooperatifi · Balıkçı Koyu",
     "boat",
-    "7"
+    "6"
    ],
    "wp": "koy",
    "hobby": "Bahçe işleri",
@@ -126426,8 +125962,8 @@
    "queue": 0,
    "left": 0,
    "look": [
-    0,
-    0
+    1,
+    1
    ]
   },
   {
@@ -131181,27 +130717,6 @@
    "look": [
     4,
     0
-   ]
-  },
-  {
-   "handle": "@ben_duyguu",
-   "arrive": 1793938080,
-   "move": 1793944800,
-   "home": "Doğu Banliyö I Blok, Daire 13",
-   "home_from": 1793944800,
-   "job": [
-    "Depo Görevlisi",
-    "Miniakent Fabrikası 2 · Sanayi Bölgesi",
-    "shop",
-    "fabrika_b"
-   ],
-   "wp": "fabrika_b",
-   "hobby": "Kuşları izlemek",
-   "queue": 0,
-   "left": 0,
-   "look": [
-    1,
-    1
    ]
   },
   {
@@ -145537,7 +145052,7 @@
     "Balıkçı",
     "Miniakent Balıkçı Kooperatifi · Balıkçı Koyu",
     "boat",
-    "8"
+    "7"
    ],
    "wp": "koy",
    "hobby": "Kuşları izlemek",
@@ -145613,7 +145128,7 @@
     "Balıkçı",
     "Miniakent Balıkçı Kooperatifi · Balıkçı Koyu",
     "boat",
-    "9"
+    "8"
    ],
    "wp": "koy",
    "hobby": "Gitar çalmak",
@@ -145672,7 +145187,7 @@
     "Balıkçı",
     "Miniakent Balıkçı Kooperatifi · Balıkçı Koyu",
     "boat",
-    "10"
+    "9"
    ],
    "wp": "koy",
    "hobby": "Balık tutmak",
@@ -146010,7 +145525,7 @@
     "Balıkçı",
     "Miniakent Balıkçı Kooperatifi · Balıkçı Koyu",
     "boat",
-    "11"
+    "10"
    ],
    "wp": "koy",
    "hobby": "Uçurtma uçurmak",
@@ -146094,7 +145609,7 @@
     "Balıkçı",
     "Miniakent Balıkçı Kooperatifi · Balıkçı Koyu",
     "boat",
-    "12"
+    "11"
    ],
    "wp": "koy",
    "hobby": "Fotoğraf çekmek",
@@ -146128,7 +145643,7 @@
     "Balıkçı",
     "Miniakent Balıkçı Kooperatifi · Balıkçı Koyu",
     "boat",
-    "13"
+    "12"
    ],
    "wp": "koy",
    "hobby": "Resim yapmak",
@@ -146162,7 +145677,7 @@
     "Balıkçı",
     "Miniakent Balıkçı Kooperatifi · Balıkçı Koyu",
     "boat",
-    "14"
+    "13"
    ],
    "wp": "koy",
    "hobby": "Yüzmek",
@@ -146225,7 +145740,7 @@
     "Balıkçı",
     "Miniakent Balıkçı Kooperatifi · Balıkçı Koyu",
     "boat",
-    "15"
+    "14"
    ],
    "wp": "koy",
    "hobby": "Kitap okumak",
@@ -146769,7 +146284,7 @@
     "Balıkçı",
     "Miniakent Balıkçı Kooperatifi · Balıkçı Koyu",
     "boat",
-    "16"
+    "15"
    ],
    "wp": "koy",
    "hobby": "Yemek yapmak",
@@ -146828,7 +146343,7 @@
     "Balıkçı",
     "Miniakent Balıkçı Kooperatifi · Balıkçı Koyu",
     "boat",
-    "17"
+    "16"
    ],
    "wp": "koy",
    "hobby": "Bisiklete binmek",
@@ -147001,7 +146516,7 @@
     "Balıkçı",
     "Miniakent Balıkçı Kooperatifi · Balıkçı Koyu",
     "boat",
-    "18"
+    "17"
    ],
    "wp": "koy",
    "hobby": "Satranç",
@@ -147055,7 +146570,7 @@
    ]
   },
   {
-   "handle": "@blehcan",
+   "handle": "@ecr.in0638",
    "arrive": 1794089100,
    "move": 1794117600,
    "home": "Balıkçı Koyu No 11",
@@ -147064,7 +146579,7 @@
     "Balıkçı",
     "Miniakent Balıkçı Kooperatifi · Balıkçı Koyu",
     "boat",
-    "19"
+    "18"
    ],
    "wp": "koy",
    "hobby": "Resim yapmak",
@@ -147085,7 +146600,7 @@
     "Balıkçı",
     "Miniakent Balıkçı Kooperatifi · Balıkçı Koyu",
     "boat",
-    "0"
+    "19"
    ],
    "wp": "koy",
    "hobby": "Kitap okumak",
@@ -147123,7 +146638,7 @@
     "Balıkçı",
     "Miniakent Balıkçı Kooperatifi · Balıkçı Koyu",
     "boat",
-    "1"
+    "0"
    ],
    "wp": "koy",
    "hobby": "Fotoğraf çekmek",
@@ -147312,7 +146827,7 @@
    ]
   },
   {
-   "handle": "@nedemeksadeceucgenbiliyo",
+   "handle": "@nedemeksadecerobloxoynuyo",
    "arrive": 1794089100,
    "move": 1794117600,
    "home": "Batı Banliyö B Blok, Daire 89",
@@ -147456,7 +146971,7 @@
     "Balıkçı",
     "Miniakent Balıkçı Kooperatifi · Balıkçı Koyu",
     "boat",
-    "2"
+    "1"
    ],
    "wp": "koy",
    "hobby": "Yüzmek",
@@ -147553,7 +147068,7 @@
     "Balıkçı",
     "Miniakent Balıkçı Kooperatifi · Balıkçı Koyu",
     "boat",
-    "3"
+    "2"
    ],
    "wp": "koy",
    "hobby": "Kitap okumak",
@@ -147591,7 +147106,7 @@
     "Balıkçı",
     "Miniakent Balıkçı Kooperatifi · Balıkçı Koyu",
     "boat",
-    "4"
+    "3"
    ],
    "wp": "koy",
    "hobby": "Yemek yapmak",
@@ -147764,7 +147279,7 @@
     "Balıkçı",
     "Miniakent Balıkçı Kooperatifi · Balıkçı Koyu",
     "boat",
-    "5"
+    "4"
    ],
    "wp": "koy",
    "hobby": "Resim yapmak",
@@ -147785,7 +147300,7 @@
     "Balıkçı",
     "Miniakent Balıkçı Kooperatifi · Balıkçı Koyu",
     "boat",
-    "6"
+    "5"
    ],
    "wp": "koy",
    "hobby": "Satranç",
@@ -148873,27 +148388,6 @@
    ]
   },
   {
-   "handle": "@cewenimo",
-   "arrive": 1794089100,
-   "move": 1794117600,
-   "home": "Batı Banliyö B Blok, Daire 113",
-   "home_from": 1794117600,
-   "job": [
-    "Müşteri Temsilcisi",
-    "Miniakent Sigorta A.Ş. · Miniakent Plaza 2, Kat 2",
-    "office",
-    "plaza2"
-   ],
-   "wp": "sigorta",
-   "hobby": "Bahçe işleri",
-   "queue": 0,
-   "left": 0,
-   "look": [
-    2,
-    1
-   ]
-  },
-  {
    "handle": "@06kemal.0600",
    "arrive": 1794089100,
    "move": 1794117600,
@@ -148987,7 +148481,7 @@
     "Balıkçı",
     "Miniakent Balıkçı Kooperatifi · Balıkçı Koyu",
     "boat",
-    "7"
+    "6"
    ],
    "wp": "koy",
    "hobby": "Resim yapmak",
@@ -149025,7 +148519,7 @@
     "Balıkçı",
     "Miniakent Balıkçı Kooperatifi · Balıkçı Koyu",
     "boat",
-    "8"
+    "7"
    ],
    "wp": "koy",
    "hobby": "Balık tutmak",
@@ -149105,7 +148599,7 @@
     "Balıkçı",
     "Miniakent Balıkçı Kooperatifi · Balıkçı Koyu",
     "boat",
-    "9"
+    "8"
    ],
    "wp": "koy",
    "hobby": "Resim yapmak",
@@ -149585,7 +149079,7 @@
     "Balıkçı",
     "Miniakent Balıkçı Kooperatifi · Balıkçı Koyu",
     "boat",
-    "10"
+    "9"
    ],
    "wp": "koy",
    "hobby": "Kitap okumak",
@@ -150044,7 +149538,7 @@
     "Balıkçı",
     "Miniakent Balıkçı Kooperatifi · Balıkçı Koyu",
     "boat",
-    "11"
+    "10"
    ],
    "wp": "koy",
    "hobby": "Gitar çalmak",
@@ -150137,7 +149631,7 @@
     "Balıkçı",
     "Miniakent Balıkçı Kooperatifi · Balıkçı Koyu",
     "boat",
-    "12"
+    "11"
    ],
    "wp": "koy",
    "hobby": "Bisiklete binmek",
@@ -150424,7 +149918,7 @@
     "Balıkçı",
     "Miniakent Balıkçı Kooperatifi · Balıkçı Koyu",
     "boat",
-    "13"
+    "12"
    ],
    "wp": "koy",
    "hobby": "Balık tutmak",
@@ -150925,7 +150419,7 @@
     "Balıkçı",
     "Miniakent Balıkçı Kooperatifi · Balıkçı Koyu",
     "boat",
-    "14"
+    "13"
    ],
    "wp": "koy",
    "hobby": "Yemek yapmak",
@@ -151102,7 +150596,7 @@
     "Balıkçı",
     "Miniakent Balıkçı Kooperatifi · Balıkçı Koyu",
     "boat",
-    "15"
+    "14"
    ],
    "wp": "koy",
    "hobby": "Fotoğraf çekmek",
@@ -151249,7 +150743,7 @@
    "left": 0
   },
   {
-   "handle": "@ay.buke_ee",
+   "handle": "@ay.buke_books",
    "arrive": 1794089100,
    "move": 1794117600,
    "home": "Batı Banliyö D Blok, Daire 17",
@@ -151544,7 +151038,7 @@
     "Balıkçı",
     "Miniakent Balıkçı Kooperatifi · Balıkçı Koyu",
     "boat",
-    "16"
+    "15"
    ],
    "wp": "koy",
    "hobby": "Kitap okumak",
@@ -151704,7 +151198,7 @@
     "Balıkçı",
     "Miniakent Balıkçı Kooperatifi · Balıkçı Koyu",
     "boat",
-    "17"
+    "16"
    ],
    "wp": "koy",
    "hobby": "Gitar çalmak",
@@ -152008,7 +151502,7 @@
     "Balıkçı",
     "Miniakent Balıkçı Kooperatifi · Balıkçı Koyu",
     "boat",
-    "18"
+    "17"
    ],
    "wp": "koy",
    "hobby": "Bisiklete binmek",
@@ -152257,7 +151751,7 @@
     "Balıkçı",
     "Miniakent Balıkçı Kooperatifi · Balıkçı Koyu",
     "boat",
-    "19"
+    "18"
    ],
    "wp": "koy",
    "hobby": "Kuşları izlemek",
@@ -152518,7 +152012,7 @@
    ]
   },
   {
-   "handle": "@berat_twq9",
+   "handle": "@_.berat.027",
    "arrive": 1794089100,
    "move": 1794117600,
    "home": "Batı Banliyö D Blok, Daire 36",
@@ -152704,7 +152198,7 @@
     "Balıkçı",
     "Miniakent Balıkçı Kooperatifi · Balıkçı Koyu",
     "boat",
-    "0"
+    "19"
    ],
    "wp": "koy",
    "hobby": "Uçurtma uçurmak",
@@ -152767,7 +152261,7 @@
     "Balıkçı",
     "Miniakent Balıkçı Kooperatifi · Balıkçı Koyu",
     "boat",
-    "1"
+    "0"
    ],
    "wp": "koy",
    "hobby": "Balık tutmak",
@@ -152889,7 +152383,7 @@
     "Balıkçı",
     "Miniakent Balıkçı Kooperatifi · Balıkçı Koyu",
     "boat",
-    "2"
+    "1"
    ],
    "wp": "koy",
    "hobby": "Kitap okumak",
@@ -152986,7 +152480,7 @@
     "Balıkçı",
     "Miniakent Balıkçı Kooperatifi · Balıkçı Koyu",
     "boat",
-    "3"
+    "2"
    ],
    "wp": "koy",
    "hobby": "Kitap okumak",
@@ -153007,7 +152501,7 @@
     "Balıkçı",
     "Miniakent Balıkçı Kooperatifi · Balıkçı Koyu",
     "boat",
-    "4"
+    "3"
    ],
    "wp": "koy",
    "hobby": "Yemek yapmak",
@@ -153142,7 +152636,7 @@
     "Balıkçı",
     "Miniakent Balıkçı Kooperatifi · Balıkçı Koyu",
     "boat",
-    "5"
+    "4"
    ],
    "wp": "koy",
    "hobby": "Yüzmek",
@@ -153201,7 +152695,7 @@
     "Balıkçı",
     "Miniakent Balıkçı Kooperatifi · Balıkçı Koyu",
     "boat",
-    "6"
+    "5"
    ],
    "wp": "koy",
    "hobby": "Fotoğraf çekmek",
@@ -153344,7 +152838,7 @@
     "Balıkçı",
     "Miniakent Balıkçı Kooperatifi · Balıkçı Koyu",
     "boat",
-    "7"
+    "6"
    ],
    "wp": "koy",
    "hobby": "Satranç",
@@ -153403,7 +152897,7 @@
     "Balıkçı",
     "Miniakent Balıkçı Kooperatifi · Balıkçı Koyu",
     "boat",
-    "8"
+    "7"
    ],
    "wp": "koy",
    "hobby": "Balık tutmak",
@@ -153424,7 +152918,7 @@
     "Balıkçı",
     "Miniakent Balıkçı Kooperatifi · Balıkçı Koyu",
     "boat",
-    "9"
+    "8"
    ],
    "wp": "koy",
    "hobby": "Kitap okumak",
@@ -158309,23 +157803,6 @@
    ]
   },
   {
-   "handle": "@eyzqes",
-   "arrive": 1794175560,
-   "move": 1794204000,
-   "home": "Batı Banliyö D Blok, Daire 98",
-   "home_from": 1794204000,
-   "job": [
-    "Halkla İlişkiler Uzmanı",
-    "Miniakent Ticaret A.Ş. · Miniakent Plaza, Kat 10",
-    "office",
-    "plaza"
-   ],
-   "wp": "ticaret",
-   "hobby": "Resim yapmak",
-   "queue": 0,
-   "left": 0
-  },
-  {
    "handle": "@huricihan____sultan",
    "arrive": 1794175560,
    "move": 1794204000,
@@ -162325,27 +161802,6 @@
    "left": 0,
    "look": [
     3,
-    0
-   ]
-  },
-  {
-   "handle": "@umeyr_karakus_16",
-   "arrive": 1794260040,
-   "move": 1794290400,
-   "home": "Batı Banliyö D Blok, Daire 144",
-   "home_from": 1794290400,
-   "job": [
-    "DJ",
-    "Miniakent Radyo · Miniakent Plaza 3, Kat 8",
-    "office",
-    "plaza3"
-   ],
-   "wp": "radyo",
-   "hobby": "Bisiklete binmek",
-   "queue": 0,
-   "left": 0,
-   "look": [
-    0,
     0
    ]
   },
@@ -166824,7 +166280,7 @@
    ]
   },
   {
-   "handle": "@ikraelchavoo",
+   "handle": "@okusanaikra",
    "arrive": 1794348120,
    "move": 1794376800,
    "home": "Batı Banliyö F Blok, Daire 58",
@@ -168185,23 +167641,6 @@
    "left": 0
   },
   {
-   "handle": "@nurr_.kalkan",
-   "arrive": 1794450600,
-   "move": 1794463200,
-   "home": "Doğu Banliyö C Blok, Daire 46",
-   "home_from": 1794463200,
-   "job": [
-    "Gazeteci",
-    "Miniakent Gazetesi · Miniakent Plaza 3, Kat 6",
-    "office",
-    "plaza3"
-   ],
-   "wp": "gazete",
-   "hobby": "Yüzmek",
-   "queue": 0,
-   "left": 0
-  },
-  {
    "handle": "@carstreetturkey.diecast",
    "arrive": 1794450600,
    "move": 1794463200,
@@ -169107,27 +168546,6 @@
    "hobby": "Balık tutmak",
    "queue": 0,
    "left": 0
-  },
-  {
-   "handle": "@betulcii_",
-   "arrive": 1794450600,
-   "move": 1794463200,
-   "home": "Batı Banliyö F Blok, Daire 73",
-   "home_from": 1794463200,
-   "job": [
-    "Reklamcı",
-    "Miniakent Tasarım Stüdyosu · Miniakent Plaza, Kat 8",
-    "office",
-    "plaza"
-   ],
-   "wp": "tasarim",
-   "hobby": "Fotoğraf çekmek",
-   "queue": 0,
-   "left": 0,
-   "look": [
-    2,
-    1
-   ]
   },
   {
    "handle": "@omer.faruk0715",
@@ -172466,23 +171884,6 @@
     3,
     0
    ]
-  },
-  {
-   "handle": "@ruvolli",
-   "arrive": 1794526200,
-   "move": 1794549600,
-   "home": "Batı Banliyö F Blok, Daire 106",
-   "home_from": 1794549600,
-   "job": [
-    "Teknik Destek Uzmanı",
-    "Miniakent Telekom · Miniakent Plaza 2, Kat 11",
-    "office",
-    "plaza2"
-   ],
-   "wp": "telekom",
-   "hobby": "Uçurtma uçurmak",
-   "queue": 0,
-   "left": 0
   },
   {
    "handle": "@cigdemern._",
@@ -179294,23 +178695,6 @@
    "left": 0
   },
   {
-   "handle": "@armntatr01",
-   "arrive": 1794780000,
-   "move": 1794808800,
-   "home": "Doğu Banliyö G Blok, Daire 77",
-   "home_from": 1794808800,
-   "job": [
-    "Fotoğrafçı",
-    "Miniakent Fotoğraf Stüdyosu · Miniakent Plaza 3, Kat 9",
-    "office",
-    "plaza3"
-   ],
-   "wp": "fotograf",
-   "hobby": "Gitar çalmak",
-   "queue": 0,
-   "left": 0
-  },
-  {
    "handle": "@moonthetherian",
    "arrive": 1794780000,
    "move": 1794808800,
@@ -179719,23 +179103,6 @@
     2,
     1
    ]
-  },
-  {
-   "handle": "@verdayldrmm",
-   "arrive": 1794780000,
-   "move": 1794808800,
-   "home": "Batı Banliyö H Blok, Daire 42",
-   "home_from": 1794808800,
-   "job": [
-    "Depo Görevlisi",
-    "Miniakent Fabrikası 4 · Sanayi Bölgesi",
-    "shop",
-    "fabrika_d"
-   ],
-   "wp": "fabrika_d",
-   "hobby": "Resim yapmak",
-   "queue": 0,
-   "left": 0
   },
   {
    "handle": "@damlamklc",
@@ -183026,27 +182393,6 @@
    ],
    "wp": "gazete",
    "hobby": "Fotoğraf çekmek",
-   "queue": 0,
-   "left": 0,
-   "look": [
-    1,
-    1
-   ]
-  },
-  {
-   "handle": "@nuran_altnt",
-   "arrive": 1794868200,
-   "move": 1794895200,
-   "home": "Batı Banliyö H Blok, Daire 77",
-   "home_from": 1794895200,
-   "job": [
-    "Mimar",
-    "Miniakent Mimarlık Atölyesi · Miniakent Plaza, Kat 5",
-    "office",
-    "plaza"
-   ],
-   "wp": "mimarlik",
-   "hobby": "Kuşları izlemek",
    "queue": 0,
    "left": 0,
    "look": [
@@ -187195,7 +186541,7 @@
    "left": 0
   },
   {
-   "handle": "@gulsahikoo",
+   "handle": "@gulsah_wpwy",
    "arrive": 1794956400,
    "move": 1794981600,
    "home": "Doğu Banliyö I Blok, Daire 83",
@@ -187508,23 +186854,6 @@
    ],
    "wp": "spor",
    "hobby": "Satranç",
-   "queue": 0,
-   "left": 0
-  },
-  {
-   "handle": "@mayakeskindag",
-   "arrive": 1794956400,
-   "move": 1794981600,
-   "home": "Batı Banliyö F Blok, Daire 18",
-   "home_from": 1794981600,
-   "job": [
-    "Teknik Destek Uzmanı",
-    "Miniakent Telekom · Miniakent Plaza 2, Kat 11",
-    "office",
-    "plaza2"
-   ],
-   "wp": "telekom",
-   "hobby": "Balık tutmak",
    "queue": 0,
    "left": 0
   },
@@ -188193,23 +187522,6 @@
    ]
   },
   {
-   "handle": "@mikaelson_rbkh",
-   "arrive": 1794956400,
-   "move": 1794981600,
-   "home": "Batı Banliyö H Blok, Daire 134",
-   "home_from": 1794981600,
-   "job": [
-    "Radyo Programcısı",
-    "Miniakent Radyo · Miniakent Plaza 3, Kat 8",
-    "office",
-    "plaza3"
-   ],
-   "wp": "radyo",
-   "hobby": "Balık tutmak",
-   "queue": 0,
-   "left": 0
-  },
-  {
    "handle": "@damla.offc77",
    "arrive": 1794956400,
    "move": 1794981600,
@@ -188714,23 +188026,6 @@
    ],
    "wp": "mali",
    "hobby": "Bahçe işleri",
-   "queue": 0,
-   "left": 0
-  },
-  {
-   "handle": "@butoverthingkk",
-   "arrive": 1794956400,
-   "move": 1794981600,
-   "home": "Batı Banliyö H Blok, Daire 143",
-   "home_from": 1794981600,
-   "job": [
-    "Almanca Öğretmeni",
-    "Miniakent Dil Okulu · Miniakent Plaza 4, Kat 1",
-    "office",
-    "plaza4"
-   ],
-   "wp": "dil",
-   "hobby": "Satranç",
    "queue": 0,
    "left": 0
   },
@@ -190455,7 +189750,7 @@
    "left": 0
   },
   {
-   "handle": "@ecrineser.64",
+   "handle": "@ecrinesrr",
    "arrive": 1795129200,
    "move": 1795154400,
    "home": "Doğu Banliyö A Blok, Daire 11",
@@ -192707,7 +192002,7 @@
    "left": 0
   },
   {
-   "handle": "@ardatheguitar",
+   "handle": "@ardatheguitarofficial",
    "arrive": 1795591380,
    "move": 1795586400,
    "home": "Zeytin Sokağı No 1, Daire 29",
@@ -194651,23 +193946,6 @@
    ],
    "wp": "radyo",
    "hobby": "Resim yapmak",
-   "queue": 0,
-   "left": 0
-  },
-  {
-   "handle": "@bilmezik",
-   "arrive": 1795995000,
-   "move": 1796018400,
-   "home": "Doğu Banliyö B Blok, Daire 11",
-   "home_from": 1796018400,
-   "job": [
-    "Eğitim Danışmanı",
-    "Miniakent Dershanesi · Miniakent Plaza 2, Kat 6",
-    "office",
-    "plaza2"
-   ],
-   "wp": "dershane",
-   "hobby": "Balık tutmak",
    "queue": 0,
    "left": 0
   },
@@ -197447,7 +196725,7 @@
    ]
   },
   {
-   "handle": "@buse.201411",
+   "handle": "@surandnyasa_11",
    "arrive": 1796248620,
    "move": 1796277600,
    "home": "Doğu Banliyö I Blok, Daire 56",
@@ -197798,23 +197076,6 @@
    ],
    "wp": "dans",
    "hobby": "Bisiklete binmek",
-   "queue": 0,
-   "left": 0
-  },
-  {
-   "handle": "@username19364957302618467401",
-   "arrive": 1796335200,
-   "move": 1796364000,
-   "home": "Doğu Banliyö D Blok, Daire 25",
-   "home_from": 1796364000,
-   "job": [
-    "Çevirmen",
-    "Miniakent Yayınevi · Miniakent Plaza, Kat 11",
-    "office",
-    "plaza"
-   ],
-   "wp": "yayinevi",
-   "hobby": "Kuşları izlemek",
    "queue": 0,
    "left": 0
   },
@@ -198614,7 +197875,7 @@
    "left": 0
   },
   {
-   "handle": "@nywwq.q",
+   "handle": "@usuyorum.0",
    "arrive": 1796513460,
    "move": 1796536800,
    "home": "Doğu Banliyö D Blok, Daire 141",
@@ -198787,23 +198048,6 @@
    "left": 0
   },
   {
-   "handle": "@yagmur.kse41",
-   "arrive": 1796513460,
-   "move": 1796536800,
-   "home": "Doğu Banliyö H Blok, Daire 74",
-   "home_from": 1796536800,
-   "job": [
-    "İK Uzmanı",
-    "Miniakent İnsan Kaynakları · Miniakent Plaza 4, Kat 5",
-    "office",
-    "plaza4"
-   ],
-   "wp": "ik",
-   "hobby": "Bahçe işleri",
-   "queue": 0,
-   "left": 0
-  },
-  {
    "handle": "@rabissnur_",
    "arrive": 1796513460,
    "move": 1796536800,
@@ -198890,7 +198134,11 @@
    "wp": "spor",
    "hobby": "Kuşları izlemek",
    "queue": 0,
-   "left": 0
+   "left": 0,
+   "look": [
+    3,
+    0
+   ]
   },
   {
    "handle": "@bugra_akdemir51",
@@ -199202,27 +198450,6 @@
    "left": 0
   },
   {
-   "handle": "@ezgiciftcii4",
-   "arrive": 1796601600,
-   "move": 1796623200,
-   "home": "Doğu Banliyö H Blok, Daire 125",
-   "home_from": 1796623200,
-   "job": [
-    "Psikolog",
-    "Miniakent Sağlık Merkezi · Miniakent Plaza, Kat 2",
-    "office",
-    "plaza"
-   ],
-   "wp": "saglik",
-   "hobby": "Kitap okumak",
-   "queue": 0,
-   "left": 0,
-   "look": [
-    1,
-    1
-   ]
-  },
-  {
    "handle": "@ezgikutlu_2011",
    "arrive": 1796601600,
    "move": 1796623200,
@@ -199483,6 +198710,197 @@
    "hobby": "Yemek yapmak",
    "queue": 0,
    "left": 0
+  },
+  {
+   "handle": "@ynbasdas",
+   "arrive": 1796684400,
+   "move": 1796709600,
+   "home": "Zeytin Sokağı No 1, Daire 9",
+   "home_from": 1796709600,
+   "job": [
+    "İşe Alım Uzmanı",
+    "Miniakent İnsan Kaynakları · Miniakent Plaza 4, Kat 5",
+    "office",
+    "plaza4"
+   ],
+   "wp": "ik",
+   "hobby": "Fotoğraf çekmek",
+   "queue": 0,
+   "left": 0
+  },
+  {
+   "handle": "@realalpiren4242",
+   "arrive": 1796684400,
+   "move": 1796709600,
+   "home": "Zeytin Sokağı No 3, Daire 11",
+   "home_from": 1796709600,
+   "job": [
+    "Makyöz",
+    "Miniakent Güzellik Merkezi · Miniakent Plaza 4, Kat 8",
+    "office",
+    "plaza4"
+   ],
+   "wp": "guzellik",
+   "hobby": "Bisiklete binmek",
+   "queue": 0,
+   "left": 0
+  },
+  {
+   "handle": "@fileno19_theparad0x",
+   "arrive": 1796684400,
+   "move": 1796709600,
+   "home": "Akasya Sokağı No 2, Daire 27",
+   "home_from": 1796709600,
+   "job": [
+    "Kuaför",
+    "Miniakent Güzellik Merkezi · Miniakent Plaza 4, Kat 8",
+    "office",
+    "plaza4"
+   ],
+   "wp": "guzellik",
+   "hobby": "Uçurtma uçurmak",
+   "queue": 0,
+   "left": 0
+  },
+  {
+   "handle": "@miray.es",
+   "arrive": 1796684400,
+   "move": 1796709600,
+   "home": "Zeytin Sokağı No 5, Daire 34",
+   "home_from": 1796709600,
+   "job": [
+    "Rötuş Uzmanı",
+    "Miniakent Fotoğraf Stüdyosu · Miniakent Plaza 3, Kat 9",
+    "office",
+    "plaza3"
+   ],
+   "wp": "fotograf",
+   "hobby": "Kitap okumak",
+   "queue": 0,
+   "left": 0
+  },
+  {
+   "handle": "@wisper1aa",
+   "arrive": 1796684400,
+   "move": 1796709600,
+   "home": "Doğu Banliyö B Blok, Daire 11",
+   "home_from": 1796709600,
+   "job": [
+    "İngilizce Öğretmeni",
+    "Miniakent Dil Okulu · Miniakent Plaza 4, Kat 1",
+    "office",
+    "plaza4"
+   ],
+   "wp": "dil",
+   "hobby": "Kitap okumak",
+   "queue": 0,
+   "left": 0
+  },
+  {
+   "handle": "@nyclealy",
+   "arrive": 1796684400,
+   "move": 1796709600,
+   "home": "Doğu Banliyö D Blok, Daire 16",
+   "home_from": 1796709600,
+   "job": [
+    "Almanca Öğretmeni",
+    "Miniakent Dil Okulu · Miniakent Plaza 4, Kat 1",
+    "office",
+    "plaza4"
+   ],
+   "wp": "dil",
+   "hobby": "Bisiklete binmek",
+   "queue": 0,
+   "left": 0
+  },
+  {
+   "handle": "@usrr19074567",
+   "arrive": 1796684400,
+   "move": 1796709600,
+   "home": "Doğu Banliyö D Blok, Daire 25",
+   "home_from": 1796709600,
+   "job": [
+    "Reklamcı",
+    "Miniakent Reklam Ajansı · Miniakent Plaza 4, Kat 2",
+    "office",
+    "plaza4"
+   ],
+   "wp": "reklam",
+   "hobby": "Bahçe işleri",
+   "queue": 0,
+   "left": 0
+  },
+  {
+   "handle": "@medenibirhirt",
+   "arrive": 1796684400,
+   "move": 1796709600,
+   "home": "Doğu Banliyö F Blok, Daire 7",
+   "home_from": 1796709600,
+   "job": [
+    "Redaktör",
+    "Miniakent Çeviri Bürosu · Miniakent Plaza 3, Kat 12",
+    "office",
+    "plaza3"
+   ],
+   "wp": "ceviri",
+   "hobby": "Yüzmek",
+   "queue": 0,
+   "left": 0
+  },
+  {
+   "handle": "@ozkurt3784",
+   "arrive": 1796684400,
+   "move": 1796709600,
+   "home": "Doğu Banliyö F Blok, Daire 17",
+   "home_from": 1796709600,
+   "job": [
+    "Şan Öğretmeni",
+    "Miniakent Müzik Kursu · Miniakent Plaza 3, Kat 2",
+    "office",
+    "plaza3"
+   ],
+   "wp": "muzik",
+   "hobby": "Bisiklete binmek",
+   "queue": 0,
+   "left": 0
+  },
+  {
+   "handle": "@ailenin_sabir_testi",
+   "arrive": 1796684400,
+   "move": 1796709600,
+   "home": "Doğu Banliyö F Blok, Daire 91",
+   "home_from": 1796709600,
+   "job": [
+    "Stüdyo Asistanı",
+    "Miniakent Fotoğraf Stüdyosu · Miniakent Plaza 3, Kat 9",
+    "office",
+    "plaza3"
+   ],
+   "wp": "fotograf",
+   "hobby": "Balık tutmak",
+   "queue": 0,
+   "left": 0
+  },
+  {
+   "handle": "@berfinn.nida3",
+   "arrive": 1796684400,
+   "move": 1796709600,
+   "home": "Balıkçı Koyu No 9",
+   "home_from": 1796709600,
+   "job": [
+    "Forklift Operatörü",
+    "Miniakent Ton Balığı Fabrikası · Balıkçı Koyu",
+    "shop",
+    "ton_fabrika"
+   ],
+   "wp": "ton_fabrika",
+   "hobby": "Yemek yapmak",
+   "queue": 0,
+   "left": 0,
+   "look": [
+    1,
+    1
+   ]
   }
  ]
 }
