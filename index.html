@@ -1,19 +1,18 @@
 <!DOCTYPE html>
 <html lang="tr">
 	<head>
-		<script>window.miniakent802 = true; if (!window.miniakentTest) window.miniakentUretim = true;   // asıl site 802 + üretim (kullanıcı, 2026-12-07; test sayfaları kendi ayarını önce verir)</script>
 		<!-- Oyuncu sistemi canlıda (kullanıcı, 2026-11-11): yeni panel, giriş/kayıt, Kontrolü Al, kıyafet (kayıt yeri "kiyafet").
 		Test sayfası bu dosyadan üretilir; kendi ayarlarını (kiyafet_deneme, miniakentTest) bu betikten önce verir. -->
 		<script>window.miniakentKontrolDeneme = true; window.miniakentBeta = true; window.miniakentKiyafetYol = window.miniakentKiyafetYol || "kiyafet";
 		// Zamana bağlı yürüme (kullanıcı, 2026-11-26): test802'de VARSAYILAN AÇIK — ev-iş yolunda konum saatten hesaplanır,
 		// sekme arkaya düşüp dönünce kişi olması gereken yerde belirir. Kapatmak için ?zaman=0. Canlı sitede kapalı.
 		// Beta (v16 / 0.2.5, window.miniakentUretim): uygulamada zamana bağlı yürüme yok, betada da kapalı.
-		try { window.miniakentZamanYurume = new URLSearchParams(location.search).get("zaman") !== "0" && !!window.miniakent802 && !window.miniakentUretim; } catch (e) {}
+		try { window.miniakentZamanYurume = new URLSearchParams(location.search).get("zaman") !== "0" && !!window.miniakentTest; } catch (e) {}
 		// 1. Sezon anahtarı (kullanıcı, 2026-11-26): Panel'in içeriği ile ev ve iş ilanları CANLIDA GÖRÜNMEZ, 1. Sezon
 		// başlayınca açılır; duygu durumu ve etkinlikler bu anahtara bağlı değildir. Şimdilik yalnız test802'de açık
 		// (?sezon=0 kapatır, ?sezon=1 açar).
 		try { const sz = new URLSearchParams(location.search).get("sezon");
-			window.miniakentSezon1 = sz === "1" || (sz !== "0" && !!window.miniakent802); } catch (e) {}
+			window.miniakentSezon1 = sz !== "0"; } catch (e) {}
 		// Lite sürüm (kullanıcı, 2026-11-09): seçim bu tarayıcıda saklanır; ilk açılışta telefonda açık, bilgisayarda kapalı.
 		// Oyun açılışta window.miniakentLiteAcik'i okur; Ayarlar'daki anahtar window.miniakentLiteSec(bool) çağırır.
 		(function () {
@@ -645,7 +644,7 @@ try {
 		let profil = {}, izin = {};
 		const anahtar = (h) => h.replace(/^@/, "").toLowerCase().replace(/\./g, ",");
 		// /test802/ (kullanıcı, 2026-11-18): hesap ortak, oyun verisi (durum, etkinlik katılımı, jetski) ve şehir sohbeti t802/ altında ayrı
-		const V8 = window.miniakent802 ? "t802/" : "";
+		const V8 = "t802/";
 		// onaylar (kullanıcı, 2026-11-11; 6563 s. Kanun, Ticari İletişim Yönetmeliği m.7 ve m.13): güncel durum oyuncu/<uid>/izin/<tür>
 		// (verildiği an ya da yok); her açma ve kapatma izin_gecmis/<uid>'e tarih, e-posta ve kaynakla ayrı satır olarak eklenir.
 		// Geçmiş yalnız eklenir, değiştirilemez ve hesap silinse de kalır (ispat için, onay bittikten sonra 3 yıl).
@@ -686,13 +685,13 @@ try {
 			? set(ref(db, "dans/" + anahtar(karakter)), serverTimestamp()) : Promise.resolve();
 		// Etkinliğe katılanlar (kullanıcı, 2026-11-17; test sayfası): katilim/<ad anahtarı> = {y, b, d}; herkes okur, oyun
 		// karakteri her ekranda o etkinliğe götürür (scripts/durum.gd)
-		if (window.miniakentTest || window.miniakentUretim) onValue(ref(db, V8 + "katilim"), (s) => {
+		onValue(ref(db, V8 + "katilim"), (s) => {
 			window.miniakentKatilimAkis = JSON.stringify(s.val() || {});
 			window.miniakentKatilimSurum = (window.miniakentKatilimSurum || 0) + 1;
 		}, (e) => console.warn("katilim", e));
 		// Jetski sürüşü (kullanıcı, 2026-11-19; test sayfası): sürerken oyun saniyede 4 kez yazar, bitince siler;
 		// jetski_surus/<ad anahtarı> = {x, z, y, h, d, t}; herkes okur, başka ekranlarda aynı sürüş (scripts/surus.gd)
-		if (window.miniakentTest || window.miniakentUretim) {
+		{
 			window.miniakentSurusYaz = (j) => karakter && auth.currentUser
 				? set(ref(db, V8 + "jetski_surus/" + anahtar(karakter)), j ? Object.assign(JSON.parse(j), { t: serverTimestamp() }) : null)
 					.catch((e) => console.warn("surus", e)) : Promise.resolve();
@@ -726,7 +725,7 @@ try {
 		// Aynı karakter iki cihazda açıksa biri yazar, öbürü izler: kayıttaki oturum kimliği (s) sahibi
 		// belirler, 8 saniye yenilenmezse sahiplik boşalır.
 		// Canlı sitede KAPALI (kullanıcı, 2026-11-27): kod hazır, yalnız 802 düzeninde çalışır.
-		if (window.miniakent802) {
+		{
 			const kSid = Math.random().toString(36).slice(2, 10);
 			let kHucreler = {};        // mahalle -> {ad: kayıt}
 			const kAbone = {};         // mahalle -> dinlemeyi bırakma işlevi
@@ -948,7 +947,7 @@ try {
 		};
 		const ekonomiAc = async (uid) => {
 			// Beta (v16): uygulamadaki gibi karakteri olan herkes (resident_ui.gd _eko_acik, Bayrak.uretim)
-			let izinli = !!window.miniakentUretim;
+			let izinli = !window.miniakentTest;
 			if (!izinli) try { izinli = (await get(ref(db, "ekonomi_izin/" + uid))).val() === true; } catch (e) {}
 			window.miniakentEkonomi = izinli;
 			if (!izinli || !karakter) return;
@@ -1035,7 +1034,7 @@ try {
 						if (karakter) dogrulandi();
 					}
 					if (karakter && !sayildi) { sayildi = true; seriSay(u.uid); }
-					if ((window.miniakentTest || window.miniakentUretim) && karakter && !ekoBakildi) { ekoBakildi = true; ekonomiAc(u.uid); }
+					if (karakter && !ekoBakildi) { ekoBakildi = true; ekonomiAc(u.uid); }
 					oturum();
 					sehirde();
 				}, (e) => console.warn("oyuncu", e));
@@ -2326,19 +2325,18 @@ body.gece #mkb .ikili .hayir, body.gece #mkb .sekmeler button { border-color: va
 	};
 	const kok = document.createElement("div");
 	kok.id = "mkb";
-	if (window.miniakent802) kok.classList.add("t802");   // test802 düzeni (kullanıcı, 2026-11-25)
+	kok.classList.add("t802");   // test802 düzeni (kullanıcı, 2026-11-25)
 	kok.hidden = true;
 	kok.innerHTML = `
-${window.miniakent802 ? `<div class="ust"><div class="serit"><span id="mkb-nufus"></span>${window.miniakentSezon1 ? "" : `<span class="saat" id="mkb-saat"></span>`}</div>${window.miniakentSezon1 ? `
-	<button class="serit panelk" id="mkb-panel-ac"${window.miniakentUretim ? " hidden" : ""}><b>Panel</b><span class="rozet" id="mkb-panel-sayi" hidden></span></button>
+<div class="ust"><div class="serit"><span id="mkb-nufus"></span>${window.miniakentSezon1 ? "" : `<span class="saat" id="mkb-saat"></span>`}</div>${window.miniakentSezon1 ? `
+	<button class="serit panelk" id="mkb-panel-ac"${window.miniakentTest ? "" : " hidden"}><b>Panel</b><span class="rozet" id="mkb-panel-sayi" hidden></span></button>
 	<div class="serit saatk"><span class="saat" id="mkb-saat"></span></div>` : ""}</div>
 <button class="yuvarlak favori-alt" id="mkb-favori" aria-label="Favoriler" aria-expanded="false">${SVG.yildiz}</button>
 <button class="yuvarlak disli-alt" id="mkb-disli" aria-label="Profil" aria-expanded="false">${SVG.kisi}</button>
 <button class="yuvarlak sohbet-alt" id="mkb-sohbet-yuv" aria-label="Şehir sohbeti" hidden>${SVG.sohbet}</button>
 <section class="sehirde favori-p" id="mkb-favori-p" aria-hidden="true"><div class="bas"><h2>Favoriler</h2>
 	<button class="ikon" id="mkb-favori-kapat" aria-label="Kapat">${SVG.kapat}</button></div>
-	<div class="liste" id="mkb-favori-liste"></div><small id="mkb-favori-not"></small></section>` : `<div class="ust"><div class="serit"><span id="mkb-nufus"></span><span class="saat" id="mkb-saat"></span></div>
-	<button class="yuvarlak" id="mkb-disli" aria-label="Profil" aria-expanded="false">${SVG.kisi}</button></div>`}
+	<div class="liste" id="mkb-favori-liste"></div><small id="mkb-favori-not"></small></section>
 <div class="ust2"><form class="arama" id="mkb-arama"><input id="mkb-ara" type="search" placeholder="Sakinini bul: @kullanıcıadı" autocomplete="off"
 	autocapitalize="none" spellcheck="false" enterkeyhint="search" aria-label="Sakinini bul"><button class="cip" type="submit">Bul</button></form>
 	<button class="cip" id="mkb-sohbet-ac" hidden>Sohbet</button><button class="cip" id="mkb-bolgeler">Bölgeler</button></div>
@@ -2434,7 +2432,7 @@ ${window.miniakent802 ? `<div class="ust"><div class="serit"><span id="mkb-nufus
 	// yeni Karakterim düzeni yalnız test sayfasında (kullanıcı, 2026-11-17)
 	// Beta (v16 / 0.2.5; window.miniakentUretim): uygulamadaki üretim düzeni (scripts/ana_ekran.gd Bayrak.uretim, kullanıcı
 	// 2026-11-29): Panel, Durum, İlanlar, uzmanlık, Geçici/Kadrolu rozeti ve fazla mesai yok; etkinlikler ücretsiz.
-	const U = !!window.miniakentUretim;
+	const U = !window.miniakentTest;
 	const YENI = !!window.miniakentTest || U;
 	if (YENI) {
 		kok.classList.add("yeni");
@@ -2705,7 +2703,6 @@ ${window.miniakent802 ? `<div class="ust"><div class="serit"><span id="mkb-nufus
 	const DURUM_YOK = `<p class="bilgi">Durum bilgileri bu hesap için açık değil.</p>`;
 	// Test802 (kullanıcı, 2026-11-20): kurallar window.M802, kayıtlar window.m802 (modül: t802Ac). Bütün kadrolar boş başlar:
 	// bugünkü işler "Geçici" (gri), başlangıç ilanını kazanan "Kadrolu" (yeşil); açıklama yazısı yok.
-	const T8 = !!window.miniakent802;
 	const S8 = !!window.miniakentSezon1;   // 1. Sezon: Panel içeriği + ilanlar (canlıda kapalı)
 	const m8 = () => (S8 && window.M802 && window.m802 && window.m802.hazir ? window.m802 : null);
 	const anah8 = (h) => String(h || "").replace(/^@/, "").toLowerCase().replace(/\./g, ",");
@@ -2878,7 +2875,7 @@ ${window.miniakent802 ? `<div class="ust"><div class="serit"><span id="mkb-nufus
 			h += satir("Sarı Halka", "Ücretsiz", `<button data-halka="s"${k}>Seç</button>`) + satir("Beyaz Halka", "Ücretsiz", `<button data-halka="b"${k}>Seç</button>`);
 		}
 		h += `</div>`;
-		if (T8) h += parkurKutu();
+		h += parkurKutu();
 		return h + `<p class="bilgi">Bir etkinlik 1 oyun saati sürer.</p>`;
 	}
 	// Jetski Parkur/Serbest sorusu (beta): uygulamadaki gibi açılır pencere; seçilmezse oyun bir dakikada Serbest seçer (durum.gd)
@@ -3027,7 +3024,7 @@ ${window.miniakent802 ? `<div class="ust"><div class="serit"><span id="mkb-nufus
 			h += `<div class="etk-l">${d.yerler.map((y) => `<div class="etk-s"><div class="ad">${esc(y.ad)}<small>${esc(y.alt)} · Enerji ${isaret(y.enerji) || "0"} · Huzur ${isaret(y.huzur) || "0"}</small></div>
 				<span class="fiyat">${y.ucret ? papel(y.ucret) : "Ücretsiz"}</span>
 				<button data-etk="${y.id}|0" ${kapali || !y.yeter ? "disabled" : ""}>Yürü</button><button class="koyu" data-etk="${y.id}|1" ${kapali || !y.taksi ? "disabled" : ""}>Taksi</button></div>`).join("")}</div>`;
-			if (T8) h += parkurKutu();
+			h += parkurKutu();
 		return h + `<p class="bilgi">Bir etkinlik 1 oyun saati sürer, ücreti varınca ödenir. Taksi ${papel(20)}; yürümek ücretsiz. Değerler oyun saati başına.</p>`;
 		}],
 		ilan: ["Karakterim", () => S8 ? ilan802() : `<div class="kutu bos"><p class="bilgi">Şu an açık ilan yok. İlanlar gün içinde farklı saatlerde çıkar.</p></div>`],
@@ -3041,7 +3038,7 @@ ${window.miniakent802 ? `<div class="ust"><div class="serit"><span id="mkb-nufus
 			return kart({ handle: s.handle, meslek: s.meslek || "—", yer: s.isyeri, ev: s.ev || "—" },
 				m.tatil ? "Tatilde" : m.iste ? "İşte" : "Evde", m.iste) + ekoKutu(s.ekonomi, false) + `
 			<div class="ikili"><button class="hayir" data-evgoster="1">Evini göster</button>${s.is_var ? `<button class="hayir" data-isgoster="1">İş yerini göster</button>` : ""}</div>
-			${T8 ? `<div class="ikili"><button class="hayir" data-fav="${esc(s.handle)}">${favoriMi(s.handle) ? "Favoriden çıkar" : "Favorilere al"}</button></div>` : ""}
+			<div class="ikili"><button class="hayir" data-fav="${esc(s.handle)}">${favoriMi(s.handle) ? "Favoriden çıkar" : "Favorilere al"}</button></div>
 			${dogrulandiMi ? `<div class="ikili"><button class="evet" data-bogulsakin="1" ${m.iste ? "disabled" : ""}>Boğulmaya gönder</button></div>` : ""}
 			${halkaDugme(s.handle)}
 			${karakter ? "" : rozetler[s.handle] ? `<p class="bilgi">Bu karakterin kontrolü sahibinde.</p>` : `<div class="ikili"><button class="evet" data-kontrol="1">Kontrolü Al</button></div>`}
@@ -3106,7 +3103,7 @@ ${window.miniakent802 ? `<div class="ust"><div class="serit"><span id="mkb-nufus
 		if (ayarlarAcik) ayarlarAc(false);   // kart, profil ve "Şu an şehirde" aynı anda açık kalmaz (kullanıcı, 2026-11-17)
 		if (sehirdeAcik) sehirdeAc(false);
 		$("mkb-pano").classList.toggle("ustten", S8 && ad === "panel");   // Panel üstten iner (kullanıcı, 2026-11-25)
-		$("mkb-pano").classList.toggle("sagdan", T8 && ad === "sakin");   // başkasının kartı sağdan (kullanıcı, 2026-11-25)
+		$("mkb-pano").classList.toggle("sagdan", ad === "sakin");   // başkasının kartı sağdan (kullanıcı, 2026-11-25)
 		if (!(S8 && ad === "panel")) $("mkb-pano").classList.remove("genis");
 		$("mkb-pano").classList.add("acik");
 		$("mkb-pano").setAttribute("aria-hidden", "false");
@@ -3609,7 +3606,7 @@ ${window.miniakent802 ? `<div class="ust"><div class="serit"><span id="mkb-nufus
 		const r = $("mkb-panel-sayi");
 		if (r) { r.hidden = true; r.textContent = ""; }
 	}
-	if (T8) {
+	{
 		$("mkb-favori").addEventListener("click", () => favoriAc(!favoriAcik));
 		$("mkb-favori-kapat").addEventListener("click", () => favoriAc(false));
 		$("mkb-favori-liste").addEventListener("click", (e) => {   // favoriye dokununca o kişi seçilir ve kartı açılır
@@ -4031,7 +4028,7 @@ ${window.miniakent802 ? `<div class="ust"><div class="serit"><span id="mkb-nufus
 			bolge.hidden = true;
 			ac("bina");
 		}
-		$("mkb-nufus").textContent = "Nüfus: " + sayi(hud.nufus) + (window.miniakent802 ? "\n" : " · ") + "Bekleyen: " + sayi(hud.bekleyen);
+		$("mkb-nufus").textContent = "Nüfus: " + sayi(hud.nufus) + "\n" + "Bekleyen: " + sayi(hud.bekleyen);
 		$("mkb-saat").textContent = takvim(hud.saat);
 		$("mkb-ses").innerHTML = hud.sessiz ? SVG.sessiz : SVG.ses;
 		$("mkb-a-ses").setAttribute("aria-checked", String(!hud.sessiz));   // ses anahtarı Profil'de (2026-11-25)
@@ -4044,7 +4041,7 @@ ${window.miniakent802 ? `<div class="ust"><div class="serit"><span id="mkb-nufus
 		hsk.hidden = !(Array.isArray(hs) && halkaSimdi() < HALKA_GOR_BIT);
 		if (!hsk.hidden) {
 			hsk.innerHTML = `<span><i class="s"></i>Protestocular: ${sayi(hs[0])}</span><span><i class="b"></i>Protesto Karşıtları: ${sayi(hs[1])}</span>`;
-			if (T8) hsk.style.left = "58px";   // 802'de sol üstte Favoriler yıldızı var
+			hsk.style.left = "58px";   // 802'de sol üstte Favoriler yıldızı var
 			$("mkb-fps").style.top = (hsk.offsetTop + hsk.offsetHeight + 4) + "px";
 		}
 		// takip edilen kişi: altta "Gözünden gör" ve "Takibi bırak"
@@ -4082,7 +4079,7 @@ ${window.miniakent802 ? `<div class="ust"><div class="serit"><span id="mkb-nufus
 			arayuz();
 		}
 		$("mkb-sohbet-ac").hidden = !window.miniakentSohbetYaz;   // şehir sohbeti yalnız izinli hesapta
-		if (T8) $("mkb-sohbet-yuv").hidden = !window.miniakentSohbetYaz;
+		$("mkb-sohbet-yuv").hidden = !window.miniakentSohbetYaz;
 		if (window.miniakentSohbetSurum !== sonSohbet) { sonSohbet = window.miniakentSohbetSurum; if (sohbetAcik) sohbetCiz(false); sNokta(); }
 		if (sohbetAcik) sKimlerCiz();
 		const b = JSON.stringify(window.miniakentKarakterBilgi || null);
@@ -4117,7 +4114,7 @@ ${window.miniakent802 ? `<div class="ust"><div class="serit"><span id="mkb-nufus
 		</script>
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index-v202612071058.pck":10467152,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"mainPack":"index-v202612071058.pck"};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index-v202612081450.pck":10537148,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"mainPack":"index-v202612081450.pck"};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
