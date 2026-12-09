@@ -4049,7 +4049,7 @@ body.gece #mkb .ikili .hayir, body.gece #mkb .sekmeler button { border-color: va
 		$("mkb-takip").hidden = !takipVar;
 		kok.classList.toggle("takipli", takipVar);
 		$("mkb-takip-ad").textContent = (hud.takip || "") + " takipte";
-		$("mkb-goz").textContent = (hud.js ? hud.js.kam === "goz" : hud.goz) ? "Yukarıdan bak" : "Gözünden gör";
+		$("mkb-goz").textContent = hud.luna_dugme || ((hud.js ? hud.js.kam === "goz" : hud.goz) ? "Yukarıdan bak" : "Gözünden gör");
 		// hayvanda zaten arkasından bakılır; test sayfasında kalktı (kullanıcı, 2026-11-17: işlevsiz); jetski sürerken var (2026-11-20)
 		$("mkb-goz").hidden = !!hud.hayvan || (YENI && !hud.js && !hud.luna);
 		jsPano(hud);
@@ -4114,7 +4114,7 @@ body.gece #mkb .ikili .hayir, body.gece #mkb .sekmeler button { border-color: va
 		</script>
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index-v202612091532.pck":10565084,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"mainPack":"index-v202612091532.pck"};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index-v202612092320.pck":10565564,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"mainPack":"index-v202612092320.pck"};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
