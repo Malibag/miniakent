@@ -2713,7 +2713,8 @@ body.gece #mkb .ikili .hayir, body.gece #mkb .sekmeler button { border-color: va
 	function jsPano(hud) {
 		const el = $("mkb-js"), j = hud.js, sn = hud.js_son;
 		let h = "";
-		if (j && j.mod === "parkur") h = `Puan <b>${sayi(j.puan)}</b> · Altın ${j.altin} · Rotada %${j.yuzde} · ${dakSn(j.kalan)}`;
+		if (hud.kt) h = `İsabet <b>${hud.kt.isabet}</b> · Vurulma ${hud.kt.vurulma}`;   // Kartopu Savaşı (kullanıcı, 2026-12-10)
+		else if (j && j.mod === "parkur") h = `Puan <b>${sayi(j.puan)}</b> · Altın ${j.altin} · Rotada %${j.yuzde} · ${dakSn(j.kalan)}`;
 		else if (j) h = `Serbest gezi · ${dakSn(j.kalan)}`;
 		else if (sn) {
 			const l = parkurSira(), i = l.findIndex((x) => x[0] === anah8(karakter));
@@ -2859,7 +2860,7 @@ body.gece #mkb .ikili .hayir, body.gece #mkb .sekmeler button { border-color: va
 		if (d.aktif) {
 			const a = d.aktif, sur = a.asama === "suruyor";
 			const as = a.asama === "yol" ? "Yolda" : a.asama === "bekliyor" ? `Kalkışı bekliyor · ${a.kalan} sn`
-				: a.asama === "soru" ? "Parkur mu, Serbest mi?" : `Katılıyor · ${Math.max(1, Math.ceil(a.kalan / 60))} dakika kaldı`;
+				: a.asama === "soru" ? "Parkur mu, Serbest mi?" : (a.id === "kartopu" ? "Katılıyor" : `Katılıyor · ${Math.max(1, Math.ceil(a.kalan / 60))} dakika kaldı`);
 			h += `<div class="etk-s"><div class="ad">${esc(adi(a.id))}<small>${as}</small></div>
 				${a.asama === "soru" ? `<button data-jskip="1">Parkur</button><button data-jskip="0">Serbest</button>` : ""}
 				<button data-etkvazgec="1">${sur ? "Çık" : "Vazgeç"}</button></div>`;
@@ -3012,7 +3013,7 @@ body.gece #mkb .ikili .hayir, body.gece #mkb .sekmeler button { border-color: va
 				<button class="kucuk-d" data-girlband="1" ${gbKapali(iste) ? "disabled" : ""}>Girlband Ol</button></div>${halkaDugme(karakter)}`;
 			if (d.aktif) {
 				const a = d.aktif, sur = a.asama === "suruyor";
-				const as = a.asama === "yol" ? "Yolda" : a.asama === "bekliyor" ? `Kalkışı bekliyor · ${a.kalan} sn` : `Katılıyor · ${Math.max(1, Math.ceil(a.kalan / 60))} dakika kaldı`;
+				const as = a.asama === "yol" ? "Yolda" : a.asama === "bekliyor" ? `Kalkışı bekliyor · ${a.kalan} sn` : (a.id === "kartopu" ? "Katılıyor" : `Katılıyor · ${Math.max(1, Math.ceil(a.kalan / 60))} dakika kaldı`);
 				h += `<div class="etk-s"><div class="ad">${esc(adi(a.id))}<small>${as}${sur ? " · erken çıkarsan ücret geri verilmez" : ""}</small></div>
 					<button data-etkvazgec="1">${sur ? "Çık" : "Vazgeç"}</button></div>`;   // erken çıkış (kullanıcı, 2026-11-17)
 			} else if (d.serbest === "Mesaide") {
@@ -4048,10 +4049,12 @@ body.gece #mkb .ikili .hayir, body.gece #mkb .sekmeler button { border-color: va
 		if (!!hud.takip !== takipVar) { takipVar = !!hud.takip; arayuz(); }
 		$("mkb-takip").hidden = !takipVar;
 		kok.classList.toggle("takipli", takipVar);
-		$("mkb-takip-ad").textContent = (hud.takip || "") + " takipte";
-		$("mkb-goz").textContent = hud.luna_dugme || ((hud.js ? hud.js.kam === "goz" : hud.goz) ? "Yukarıdan bak" : "Gözünden gör");
-		// hayvanda zaten arkasından bakılır; test sayfasında kalktı (kullanıcı, 2026-11-17: işlevsiz); jetski sürerken var (2026-11-20)
-		$("mkb-goz").hidden = !!hud.hayvan || (YENI && !hud.js && !hud.luna);
+		// kamera (kullanıcı, 2026-12-10): şehir kodu (kamera.gd) yazar: satırda şu anki ("mali_bagci arkadan takipte"),
+		// düğmede basınca geçilecek kamera ("Gözünden"); hayvanda ve kapalı mekânda düğme yok
+		const km = hud.kamera;
+		$("mkb-takip-ad").textContent = (hud.takip || "") + (km ? " " + km.kip : "") + " takipte";
+		$("mkb-goz").textContent = km ? km.dugme : "";
+		$("mkb-goz").hidden = !km;
 		jsPano(hud);
 		// Hızlı yürü (kullanıcı, 2026-11-17; kendi karakteri takipteyken): 30 sn 2 kat hız, düğme bar gibi boşalır, 30 sn'de dolar
 		const hz = hud.hizli;
@@ -4114,7 +4117,7 @@ body.gece #mkb .ikili .hayir, body.gece #mkb .sekmeler button { border-color: va
 		</script>
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index-v202612101229.pck":10568668,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"mainPack":"index-v202612101229.pck"};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index-v202612101514.pck":10609764,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"mainPack":"index-v202612101514.pck"};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
