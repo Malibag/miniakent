@@ -954,8 +954,22 @@ try {
 			if (!V8) set(ref(db, "ustalik/" + anahtar(karakter) + "/" + ayGun(miniakentSimdi())), true).catch((e) => console.warn("ustalik", e));
 			// Durum çubukları (kullanıcı, 2026-11-17; scripts/durum.gd): kayıt durum/<uid>; oyun okur ve yazar
 			window.miniakentDurumYaz = (j) => set(ref(db, V8 + "durum/" + uid), JSON.parse(j)).catch((e) => console.warn("durum", e));
-			window.miniakentKatilimYaz = (y, d) => karakter ? set(ref(db, V8 + "katilim/" + anahtar(karakter)),
-				y ? { y: y, b: serverTimestamp(), d: d ? 1 : 0 } : null).catch((e) => console.warn("katilim", e)) : Promise.resolve();
+			window.miniakentKatilimYaz = (y, d, t) => karakter ? set(ref(db, V8 + "katilim/" + anahtar(karakter)),
+				y ? Object.assign({ y: y, b: serverTimestamp(), d: d ? 1 : 0 }, t === 0 || t === 1 ? { t: t } : {}) : null)
+				.catch((e) => console.warn("katilim", e)) : Promise.resolve();
+			// Toplu Kartopu Savaşı (kullanıcı, 2026-12-10; scripts/kartopu_mac.gd): her set bitince kendi sonucu
+			// kartopu_mac/<maç>/<set>/<ad anahtarı> = {i, v, t}; herkes okur (tabela, takım dağıtımı, ilk 3)
+			window.miniakentKtMacYaz = (id, s, o) => karakter ? set(ref(db, V8 + "kartopu_mac/" + id + "/" + s + "/" + anahtar(karakter)),
+				{ i: o.i | 0, v: o.v | 0, t: o.t ? 1 : 0 }).catch((e) => console.warn("kartopu_mac", e)) : Promise.resolve();
+			// Kardan Adam Yap (kullanıcı, 2026-12-11; scripts/kardan_adam.gd): bitince kardan_adam/<TSİ gün>/<ad anahtarı> =
+			// {x, z, a, r0, r1, r2, g, h, k, b, c, t}; herkes okur, her oyuncunun o gün bir kardan adamı (yenisi eskisinin yerine)
+			window.miniakentKardanAdamYaz = (gun, o) => {
+				if (!karakter || !/^[0-9]{8}$/.test(String(gun))) return Promise.resolve();
+				const n = (x) => Number(x) || 0, i = (x) => Math.round(n(x));
+				return set(ref(db, V8 + "kardan_adam/" + gun + "/" + anahtar(karakter)), { x: n(o.x), z: n(o.z), a: n(o.a),
+					r0: n(o.r0), r1: n(o.r1), r2: n(o.r2), g: i(o.g), h: i(o.h), k: i(o.k), b: i(o.b), c: i(o.c), t: serverTimestamp() })
+					.catch((e) => console.warn("kardan_adam", e));
+			};
 			try { window.miniakentDurumKayit = JSON.stringify((await get(ref(db, V8 + "durum/" + uid))).val() || {}); }
 			catch (e) { console.warn("durum", e); }
 			// Şehir sohbeti (kullanıcı, 2026-11-18; test sayfası, izinli hesap). sehir_sohbet/<id> = {k, h, m (≤120), t}; aynı anahtarla
@@ -2862,7 +2876,7 @@ body.gece #mkb .ikili .hayir, body.gece #mkb .sekmeler button { border-color: va
 		if (d.aktif) {
 			const a = d.aktif, sur = a.asama === "suruyor";
 			const as = a.asama === "yol" ? "Yolda" : a.asama === "bekliyor" ? `Kalkışı bekliyor · ${a.kalan} sn`
-				: a.asama === "soru" ? "Parkur mu, Serbest mi?" : (a.id === "kartopu" ? "Katılıyor" : `Katılıyor · ${Math.max(1, Math.ceil(a.kalan / 60))} dakika kaldı`);
+				: a.asama === "soru" ? "Parkur mu, Serbest mi?" : (a.id === "kartopu" || a.id === "kartopu_mac" || a.id === "kardan_adam" ? "Katılıyor" : `Katılıyor · ${Math.max(1, Math.ceil(a.kalan / 60))} dakika kaldı`);
 			h += `<div class="etk-s"><div class="ad">${esc(adi(a.id))}<small>${as}</small></div>
 				${a.asama === "soru" ? `<button data-jskip="1">Parkur</button><button data-jskip="0">Serbest</button>` : ""}
 				<button data-etkvazgec="1">${sur ? "Çık" : "Vazgeç"}</button></div>`;
@@ -3015,7 +3029,7 @@ body.gece #mkb .ikili .hayir, body.gece #mkb .sekmeler button { border-color: va
 				<button class="kucuk-d" data-girlband="1" ${gbKapali(iste) ? "disabled" : ""}>Girlband Ol</button></div>${halkaDugme(karakter)}`;
 			if (d.aktif) {
 				const a = d.aktif, sur = a.asama === "suruyor";
-				const as = a.asama === "yol" ? "Yolda" : a.asama === "bekliyor" ? `Kalkışı bekliyor · ${a.kalan} sn` : (a.id === "kartopu" ? "Katılıyor" : `Katılıyor · ${Math.max(1, Math.ceil(a.kalan / 60))} dakika kaldı`);
+				const as = a.asama === "yol" ? "Yolda" : a.asama === "bekliyor" ? `Kalkışı bekliyor · ${a.kalan} sn` : (a.id === "kartopu" || a.id === "kartopu_mac" || a.id === "kardan_adam" ? "Katılıyor" : `Katılıyor · ${Math.max(1, Math.ceil(a.kalan / 60))} dakika kaldı`);
 				h += `<div class="etk-s"><div class="ad">${esc(adi(a.id))}<small>${as}${sur ? " · erken çıkarsan ücret geri verilmez" : ""}</small></div>
 					<button data-etkvazgec="1">${sur ? "Çık" : "Vazgeç"}</button></div>`;   // erken çıkış (kullanıcı, 2026-11-17)
 			} else if (d.serbest === "Mesaide") {
@@ -4120,7 +4134,7 @@ body.gece #mkb .ikili .hayir, body.gece #mkb .sekmeler button { border-color: va
 		</script>
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index-v202612102237.pck":10621396,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"mainPack":"index-v202612102237.pck"};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index-v202612110914.pck":10675676,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"mainPack":"index-v202612110914.pck"};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
