@@ -2729,7 +2729,7 @@ body.gece #mkb .ikili .hayir, body.gece #mkb .sekmeler button { border-color: va
 	function jsPano(hud) {
 		const el = $("mkb-js"), j = hud.js, sn = hud.js_son;
 		let h = "";
-		if (hud.kt) h = `İsabet <b>${hud.kt.isabet}</b> · Vurulma ${hud.kt.vurulma}`;   // Kartopu Savaşı (kullanıcı, 2026-12-10)
+		if (hud.kt) h = (hud.kt.alan ? esc(hud.kt.alan) + "<br>" : "") + `İsabet <b>${hud.kt.isabet}</b> · Vurulma ${hud.kt.vurulma}`;   // Kartopu Savaşı (kullanıcı, 2026-12-10; kişi sayısı 2026-12-11)
 		else if (j && j.mod === "parkur") h = `Puan <b>${sayi(j.puan)}</b> · Altın ${j.altin} · Rotada %${j.yuzde} · ${dakSn(j.kalan)}`;
 		else if (j) h = `Serbest gezi · ${dakSn(j.kalan)}`;
 		else if (sn) {
@@ -2738,6 +2738,10 @@ body.gece #mkb .ikili .hayir, body.gece #mkb .sekmeler button { border-color: va
 		}
 		el.hidden = !h;
 		if (el.innerHTML !== h) el.innerHTML = h;
+		// kar topu sayaçları ekranın ortasında en üstte, Nüfus ve tarih kutularının hemen altında (kullanıcı, 2026-12-12)
+		const ust = hud.kt && document.querySelector("#mkb .ust");
+		el.style.top = ust ? (ust.offsetTop + ust.offsetHeight + 8) + "px" : "";
+		el.style.textAlign = hud.kt ? "center" : "";
 	}
 	function parkurKutu() {
 		const l = parkurSira();
@@ -4134,7 +4138,7 @@ body.gece #mkb .ikili .hayir, body.gece #mkb .sekmeler button { border-color: va
 		</script>
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index-v202612121440.pck":10705480,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"mainPack":"index-v202612121440.pck"};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index-v202612121710.pck":10706616,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"mainPack":"index-v202612121710.pck"};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
