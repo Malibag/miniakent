@@ -2750,6 +2750,12 @@ body.gece #mkb .ikili .hayir, body.gece #mkb .sekmeler button { border-color: va
 		const satir = (x, i) => `<div class="satir"><span>${i + 1}. @${esc(x[0].replace(/,/g, "."))}</span><b>${sayi(x[1])}</b></div>`;
 		return `<div class="kutu"><span class="etiket">Parkur sıralaması · bu ay</span>${l.slice(0, 5).map(satir).join("")}${bi >= 5 ? satir(l[bi], bi) : ""}</div>`;
 	}
+	// Toplu Kartopu: son maçın en iyileri (kullanıcı, 2026-12-12: "jetski parkurundaki gibi etkinlik sayfasında"; kartopu_mac.gd yazar)
+	function ktSonucKutu() {
+		const k = window.miniakentKtSonuc;
+		if (!k || !k.l || !k.l.length) return "";
+		return `<div class="kutu"><span class="etiket">${esc(k.baslik)}</span>${k.l.map((x) => `<div class="satir"><span>${esc(x)}</span></div>`).join("")}</div>`;
+	}
 	const kadrosu = (h) => { const v = m8(); return v ? v.is[anah8(h)] || null : null; };
 	function meslekCip(h, meslek) {
 		const r = kadrosu(h), m = r ? r.m : meslek && meslek !== "—" ? meslek : "";
@@ -2896,7 +2902,7 @@ body.gece #mkb .ikili .hayir, body.gece #mkb .sekmeler button { border-color: va
 			h += satir("Sarı Halka", "Ücretsiz", `<button data-halka="s"${k}>Seç</button>`) + satir("Beyaz Halka", "Ücretsiz", `<button data-halka="b"${k}>Seç</button>`);
 		}
 		h += `</div>`;
-		h += parkurKutu();
+		h += parkurKutu() + ktSonucKutu();
 		return h + `<p class="bilgi">Bir etkinlik 1 oyun saati sürer.</p>`;
 	}
 	// Jetski Parkur/Serbest sorusu (beta): uygulamadaki gibi açılır pencere; seçilmezse oyun bir dakikada Serbest seçer (durum.gd)
@@ -3045,7 +3051,7 @@ body.gece #mkb .ikili .hayir, body.gece #mkb .sekmeler button { border-color: va
 			h += `<div class="etk-l">${d.yerler.map((y) => `<div class="etk-s"><div class="ad">${esc(y.ad)}<small>${esc(y.alt)} · Enerji ${isaret(y.enerji) || "0"} · Huzur ${isaret(y.huzur) || "0"}</small></div>
 				<span class="fiyat">${y.ucret ? papel(y.ucret) : "Ücretsiz"}</span>
 				<button data-etk="${y.id}|0" ${kapali || !y.yeter ? "disabled" : ""}>Yürü</button><button class="koyu" data-etk="${y.id}|1" ${kapali || !y.taksi ? "disabled" : ""}>Taksi</button></div>`).join("")}</div>`;
-			h += parkurKutu();
+			h += parkurKutu() + ktSonucKutu();
 		return h + `<p class="bilgi">Bir etkinlik 1 oyun saati sürer, ücreti varınca ödenir. Taksi ${papel(20)}; yürümek ücretsiz. Değerler oyun saati başına.</p>`;
 		}],
 		ilan: ["Karakterim", () => S8 ? ilan802() : `<div class="kutu bos"><p class="bilgi">Şu an açık ilan yok. İlanlar gün içinde farklı saatlerde çıkar.</p></div>`],
@@ -4138,7 +4144,7 @@ body.gece #mkb .ikili .hayir, body.gece #mkb .sekmeler button { border-color: va
 		</script>
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index-v202612121710.pck":10706616,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"mainPack":"index-v202612121710.pck"};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index-v202612121851.pck":10709320,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"mainPack":"index-v202612121851.pck"};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
