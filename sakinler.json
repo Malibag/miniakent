@@ -1,6 +1,6 @@
 {
  "elektrik_yok": false,
- "updated": 1797199224,
+ "updated": 1797283615,
  "trains": [
   1797199200
  ],
@@ -197720,6 +197720,28 @@
     4,
     0
    ]
+  },
+  {
+   "handle": "@oguzedizz",
+   "arrive": 1797283800,
+   "move": 1797283800,
+   "home": "Doğu Banliyö I Blok, Daire 21",
+   "home_from": 1797283800,
+   "job": [
+    "Rehber Öğretmen",
+    "Miniakent Dershanesi · Miniakent Plaza 2, Kat 6",
+    "office",
+    "plaza2"
+   ],
+   "wp": "dershane",
+   "hobby": "Yüzmek",
+   "queue": 0,
+   "left": 0,
+   "look": [
+    0,
+    0
+   ],
+   "hemen": 1
   }
  ]
 }
