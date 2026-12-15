@@ -1,6 +1,6 @@
 {
  "elektrik_yok": false,
- "updated": 1797305926,
+ "updated": 1797324415,
  "trains": [
   1797305880
  ],
@@ -199165,6 +199165,28 @@
     0,
     0
    ]
+  },
+  {
+   "handle": "@batur",
+   "arrive": 1797324975,
+   "move": 1797324975,
+   "home": "Batı Banliyö B Blok, Daire 101",
+   "home_from": 1797324975,
+   "job": [
+    "Grafik Tasarımcı",
+    "Miniakent Tasarım Stüdyosu · Miniakent Plaza, Kat 8",
+    "office",
+    "plaza"
+   ],
+   "wp": "tasarim",
+   "hobby": "Yüzmek",
+   "queue": 0,
+   "left": 0,
+   "look": [
+    4,
+    0
+   ],
+   "hemen": 1
   }
  ]
 }
