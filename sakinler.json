@@ -1,6 +1,6 @@
 {
  "elektrik_yok": false,
- "updated": 1797324415,
+ "updated": 1797346316,
  "trains": [
   1797305880
  ],
@@ -199180,6 +199180,28 @@
    ],
    "wp": "tasarim",
    "hobby": "Yüzmek",
+   "queue": 0,
+   "left": 0,
+   "look": [
+    4,
+    0
+   ],
+   "hemen": 1
+  },
+  {
+   "handle": "@yanardagserhat",
+   "arrive": 1797346575,
+   "move": 1797346575,
+   "home": "Batı Banliyö B Blok, Daire 103",
+   "home_from": 1797346575,
+   "job": [
+    "İşe Alım Uzmanı",
+    "Miniakent İnsan Kaynakları · Miniakent Plaza 4, Kat 5",
+    "office",
+    "plaza4"
+   ],
+   "wp": "ik",
+   "hobby": "Balık tutmak",
    "queue": 0,
    "left": 0,
    "look": [
