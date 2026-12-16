@@ -1,6 +1,6 @@
 {
  "elektrik_yok": false,
- "updated": 1797373830,
+ "updated": 1797446882,
  "trains": [
   1797373800
  ],
@@ -200437,6 +200437,28 @@
     4,
     0
    ]
+  },
+  {
+   "handle": "@akin_aki38",
+   "arrive": 1797447375,
+   "move": 1797447375,
+   "home": "Batı Banliyö D Blok, Daire 90",
+   "home_from": 1797447375,
+   "job": [
+    "Klinik Asistanı",
+    "Miniakent Diş Kliniği · Miniakent Plaza 4, Kat 6",
+    "office",
+    "plaza4"
+   ],
+   "wp": "dis",
+   "hobby": "Satranç",
+   "queue": 0,
+   "left": 0,
+   "look": [
+    3,
+    0
+   ],
+   "hemen": 1
   }
  ]
 }
