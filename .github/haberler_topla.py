@@ -1,7 +1,12 @@
 """Uygulamanın Haberler listesi (kullanıcı, 2026-11-14): Miniakent'in Instagram'daki son 20 videosu.
 
 GitHub görevinde 30 dakikada bir çalışır, listeyi Firebase'e yazar (haberler/; uygulama herkese açık okur):
-    IG_TOKEN (Instagram anahtarı) ve FIREBASE_SA (Firebase hizmet hesabı JSON'u) GitHub gizli değişkenlerinden gelir.
+    IG_TOKEN (Instagram anahtarı) ve FIREBASE_SA GitHub gizli değişkenlerinden gelir.
+    Yetki daraltma (kullanıcı, 2026-12-17): FIREBASE_SA artık tam yönetici anahtarı DEĞİL, şu JSON:
+      {"eposta": ..., "sifre": ..., "bildirim": <hizmet hesabı JSON'u>}
+    eposta/sifre: yalnız haberler/'e yazabilen Firebase giriş hesabı (haberler-bot@miniakent.com; kural haberler/.write
+    = bu hesabın uid'i). bildirim: yalnız bildirim gönderebilen hizmet hesabı (haberler-bildirim@, rol Firebase Cloud
+    Messaging API Admin). Ad aynı kaldı: workflow dosyasını değiştirmek GitHub'da ayrı izin (workflow) istiyor.
 Bilgisayarda deneme (Firebase'e dokunmaz, dosyaya yazar):
     python haberler_topla.py --dosya <yol> [--anahtar-dosya D:\\Tum_Uygulamalar\\Hikaye_Sehri\\instagram_token.txt]
 
@@ -19,6 +24,7 @@ import urllib.request
 
 IG = "https://graph.instagram.com/me/media"
 DB = "https://miniakent-default-rtdb.europe-west1.firebasedatabase.app"
+API_ANAHTARI = "AIzaSyCC0HI_bln18UBMEDHdAO7CmtMEM3JtM5I"   # Firebase web anahtarı (herkese açık, uygulamada da var)
 TR = dt.timezone(dt.timedelta(hours=3))
 AYLAR = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"]
 ADET = 20
@@ -58,27 +64,40 @@ def liste(tok):
     return l
 
 
+def _gizli():
+    return json.loads(os.environ["FIREBASE_SA"])
+
+
 def _anahtar(kapsam):
     from google.oauth2 import service_account  # yalnız GitHub görevinde gerekli (pip install google-auth)
     from google.auth.transport.requests import Request
-    kimlik = service_account.Credentials.from_service_account_info(json.loads(os.environ["FIREBASE_SA"]), scopes=kapsam)
+    kimlik = service_account.Credentials.from_service_account_info(_gizli()["bildirim"], scopes=kapsam)
     kimlik.refresh(Request())
     return kimlik.token
 
 
-def firebase_oku():
-    """Bir önceki liste (yoksa None): yeni video bundan anlaşılır."""
-    tok = _anahtar(["https://www.googleapis.com/auth/firebase.database", "https://www.googleapis.com/auth/userinfo.email"])
-    istek = urllib.request.Request(f"{DB}/haberler.json", headers={"Authorization": f"Bearer {tok}"})
+def _giris():
+    """Haberler hesabının kimlik anahtarı (yalnız haberler/'e yazabilir)."""
+    g = _gizli()
+    govde = {"email": g["eposta"], "password": g["sifre"], "returnSecureToken": True}
+    istek = urllib.request.Request("https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=" + API_ANAHTARI,
+                                   data=json.dumps(govde).encode("utf-8"), method="POST",
+                                   headers={"Content-Type": "application/json",
+                                            "Referer": "https://miniakent.com/"})   # anahtar yalnız site adresine izinli (firebase.gd)
     with urllib.request.urlopen(istek, timeout=60) as r:
+        return json.load(r)["idToken"]
+
+
+def firebase_oku():
+    """Bir önceki liste (yoksa None): yeni video bundan anlaşılır. haberler/ herkese açık okunur."""
+    with urllib.request.urlopen(f"{DB}/haberler.json", timeout=60) as r:
         return json.load(r)
 
 
 def firebase_yaz(veri):
-    tok = _anahtar(["https://www.googleapis.com/auth/firebase.database", "https://www.googleapis.com/auth/userinfo.email"])
-    istek = urllib.request.Request(f"{DB}/haberler.json", data=json.dumps(veri, ensure_ascii=False).encode("utf-8"),
-                                   method="PUT", headers={"Authorization": f"Bearer {tok}",
-                                                          "Content-Type": "application/json"})
+    istek = urllib.request.Request(f"{DB}/haberler.json?auth=" + _giris(),
+                                   data=json.dumps(veri, ensure_ascii=False).encode("utf-8"),
+                                   method="PUT", headers={"Content-Type": "application/json"})
     with urllib.request.urlopen(istek, timeout=60) as r:
         r.read()
 
