@@ -196759,12 +196759,12 @@
    "home": "Batı Banliyö B Blok, Daire 36",
    "home_from": 1797314400,
    "job": [
-    "Organizasyon Uzmanı",
-    "Miniakent Organizasyon · Miniakent Plaza 4, Kat 7",
+    "Gazeteci",
+    "Miniakent Gazetesi · Miniakent Plaza 3, Kat 6",
     "office",
-    "plaza4"
+    "plaza3"
    ],
-   "wp": "organizasyon",
+   "wp": "gazete",
    "hobby": "Satranç",
    "queue": 0,
    "left": 0,
@@ -199195,12 +199195,12 @@
    "home": "Batı Banliyö D Blok, Daire 90",
    "home_from": 1797447375,
    "job": [
-    "Klinik Asistanı",
-    "Miniakent Diş Kliniği · Miniakent Plaza 4, Kat 6",
-    "office",
-    "plaza4"
+    "Radyoloji Uzmanı",
+    "Miniakent Devlet Hastanesi",
+    "shop",
+    "hastane"
    ],
-   "wp": "dis",
+   "wp": "hastane",
    "hobby": "Satranç",
    "queue": 0,
    "left": 0,
@@ -199990,12 +199990,12 @@
    "home": "Batı Banliyö D Blok, Daire 45",
    "home_from": 1797487200,
    "job": [
-    "Yazılım Test Uzmanı",
-    "Miniakent Alfa Yazılım A.Ş. · Miniakent Plaza, Kat 7",
-    "office",
-    "plaza"
+    "Psikolog",
+    "Miniakent Devlet Hastanesi",
+    "shop",
+    "hastane"
    ],
-   "wp": "yazilim",
+   "wp": "hastane",
    "hobby": "Bisiklete binmek",
    "queue": 0,
    "left": 0
