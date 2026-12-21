@@ -80390,12 +80390,12 @@
    "home": "Lavanta Sokağı No 4, Daire 5",
    "home_from": 1793426400,
    "job": [
-    "Pazarlama Uzmanı",
-    "Miniakent Bankası",
-    "office",
-    "banka"
+    "Veteriner",
+    "Miniakent Veteriner Kliniği",
+    "shop",
+    "veteriner"
    ],
-   "wp": "banka",
+   "wp": "veteriner",
    "hobby": "Yüzmek",
    "queue": 0,
    "left": 0,
@@ -195659,12 +195659,12 @@
    "home": "Balıkçı Koyu No 12",
    "home_from": 1797400800,
    "job": [
-    "Forklift Operatörü",
-    "Miniakent Gıda Ürünleri Fabrikası · Balıkçı Koyu",
+    "Savcı",
+    "Miniakent Adliyesi",
     "shop",
-    "gida_fabrika"
+    "adliye"
    ],
-   "wp": "gida_fabrika",
+   "wp": "adliye",
    "hobby": "Fotoğraf çekmek",
    "queue": 0,
    "left": 0,
