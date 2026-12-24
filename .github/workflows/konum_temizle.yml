@@ -1,0 +1,30 @@
+# Eski konum kayıtlarının temizliği (kullanıcı, 2026-12-24): saatte bir t802/canli altında kalan eski kayıtları siler
+# (konum_temizle.py). Giriş Haberler'deki FIREBASE_SA gizli değişkenindeki hesapla (eposta/sifre).
+name: Konum temizligi
+
+on:
+  schedule:
+    - cron: "23 * * * *"   # saatte bir (GitHub saat başını geciktirir)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: konum-temizle
+  cancel-in-progress: false
+
+jobs:
+  temizle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python .github/konum_temizle.py
+        env:
+          FIREBASE_SA: ${{ secrets.FIREBASE_SA }}
