@@ -730,6 +730,8 @@ try {
 			let kHucreler = {};        // mahalle -> {ad: kayıt}
 			const kAbone = {};         // mahalle -> dinlemeyi bırakma işlevi
 			let kSonHucre = "";        // kendi mahallem
+			let kKopuk = "";           // bağlantı kopunca silinecek kayıt (canli/<mahalle>/<ad>)
+			onValue(ref(db, ".info/connected"), (s) => { if (!s.val()) kKopuk = ""; });   // kopunca silme çalıştı, yeniden kurulur
 			window.miniakentKonumSahip = true;
 			const kHata = (e) => console.warn("konum", e);
 			const kBildir = () => {
@@ -769,7 +771,10 @@ try {
 				if (!j) {   // programa dönüldü: kayıt silinir, kişi yeniden saatten yürütülür
 					const eski = kSonHucre;
 					kSonHucre = "";
-					return eski ? set(ref(db, V8 + "canli/" + eski + "/" + k), null).catch(kHata) : Promise.resolve();
+					if (!eski) return Promise.resolve();
+					if (kKopuk) onDisconnect(ref(db, V8 + kKopuk)).cancel().catch(kHata);
+					kKopuk = "";
+					return set(ref(db, V8 + "canli/" + eski + "/" + k), null).catch(kHata);
 				}
 				if (!window.miniakentKonumSahip) return Promise.resolve();
 				const o = JSON.parse(j), huc = String(o.b || "");
@@ -780,7 +785,15 @@ try {
 					kSonHucre = huc;
 					kAc(huc);
 				}
-				return set(ref(db, V8 + "canli/" + huc + "/" + k), Object.assign(o, { s: kSid, t: serverTimestamp() })).catch(kHata);
+				// Sekme aniden kapanınca (kullanıcı, 2026-12-24) kaydı Firebase siler: bağlantı kopunca silme kayıt başına
+				// bir kez, başarılı yazmadan sonra kurulur; mahalle değişince eskisi iptal edilir.
+				const yol = "canli/" + huc + "/" + k, r = ref(db, V8 + yol);
+				return set(r, Object.assign(o, { s: kSid, t: serverTimestamp() })).then(() => {
+					if (kKopuk === yol) return;
+					if (kKopuk) onDisconnect(ref(db, V8 + kKopuk)).cancel().catch(kHata);
+					kKopuk = yol;
+					return onDisconnect(r).remove().catch((e) => { kKopuk = ""; kHata(e); });
+				}).catch(kHata);
 			};
 		}
 		// Jetski Parkur Challenge sıralaması (kullanıcı, 2026-11-20; test802): oyun ayı başına (12:00 TR'de döner) kişinin en
@@ -4144,7 +4157,7 @@ body.gece #mkb .ikili .hayir, body.gece #mkb .sekmeler button { border-color: va
 		</script>
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index-v202612232139.pck":10760164,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"mainPack":"index-v202612232139.pck"};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index-v202612241721.pck":10770500,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"mainPack":"index-v202612241721.pck"};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
