@@ -2193,6 +2193,11 @@ body.gece #mkb .ikili .hayir, body.gece #mkb .sekmeler button { border-color: va
 	background: transparent; color: var(--yazi); white-space: nowrap; }
 #mkb .etk-s button.koyu { background: var(--yazi); color: var(--krem2); }
 #mkb .etk-s button:disabled, #mkb .kucuk-d:disabled { opacity: .4; }
+/* aynı yerdeki etkinlikler tek kutuda, üstünde yerin adı (kullanıcı, 2026-12-26; uygulamadaki finans_sigdir.gd ile aynı) */
+#mkb .etk-g { padding: 5px 6px 3px 9px; border: 2px solid var(--kenar); border-radius: 11px; background: var(--krem2); }
+#mkb .etk-g .etk-bas { font-size: 10.5px; font-weight: 800; color: var(--soluk); margin-bottom: 1px; }
+#mkb .etk-g .etk-s { padding: 4px 0; border: 0; border-radius: 0; background: none; }
+#mkb .etk-g .etk-s + .etk-s { border-top: 1px solid color-mix(in srgb, var(--soluk) 35%, transparent); }
 #mkb .etk-ust { display: flex; flex-direction: column; align-items: flex-end; gap: 16px; }
 #mkb .takip .kim-ad { cursor: pointer; }
 /* şehir sohbeti (kullanıcı, 2026-11-18): arama satırındaki düğmeyle alttan açılır; bilgisayarda sağda 9:16 ince uzun, telefonda ekranı kaplar; gece de bej */
@@ -2893,8 +2898,14 @@ body.gece #mkb .ikili .hayir, body.gece #mkb .sekmeler button { border-color: va
 	// Beta (v16): Etkinlikler uygulamadaki üretim düzeniyle (ana_ekran.gd _etkinlik_ciz, Bayrak.uretim; kullanıcı 2026-11-29):
 	// dört yer, hepsi ücretsiz, enerji/huzur yazılmaz, izin yok; Boğulmaya git, Girlband Ol ve halka seçimi aynı satır
 	// düzeninde; Jetski tek satır, binince "Parkur mu, Serbest mi?" sorulur.
+	// Aynı yerdekiler tek kutuda, satır tek: ad + düğmeler, "Ücretsiz" ve açıklama yazılmaz (kullanıcı, 2026-12-26).
+	// Gruplar uygulamadaki finans_sigdir.gd GRUPLAR ile AYNI: biri değişirse öteki de değişir.
+	const ETK_GRUP = [
+		["Su Sporları Merkezi", ["jetski", "jetski_p", "banana"]],
+		["Lunapark", ["lunapark", "luna_dolap", "luna_atli", "luna_gemi", "luna_salincak", "luna_kule", "luna_oto"]],
+		["Yılbaşı Ağacı", ["kartopu", "kartopu_mac", "kardan_adam"]]];
 	function etkinlikUretim(d, adi, iste) {
-		const satir = (ad, sag, dugme) => `<div class="etk-s"><div class="ad">${ad}</div><span class="fiyat">${sag}</span>${dugme}</div>`;
+		const satir = (ad, dugme) => `<div class="etk-s"><div class="ad">${ad}</div>${dugme}</div>`;
 		let h = "";
 		if (d.aktif) {
 			const a = d.aktif, sur = a.asama === "suruyor";
@@ -2905,14 +2916,23 @@ body.gece #mkb .ikili .hayir, body.gece #mkb .sekmeler button { border-color: va
 				<button data-etkvazgec="1">${sur ? "Çık" : "Vazgeç"}</button></div>`;
 		} else if (d.serbest) h += `<p class="bilgi">${esc(d.serbest)}: şu an etkinliğe gidemezsin.</p>`;
 		const kapali = !!d.serbest || !!d.aktif;
-		h += `<div class="etk-l">${d.yerler.map((y) => `<div class="etk-s"><div class="ad">${esc(y.ad)}<small>${esc(y.alt)}</small></div>
-			<span class="fiyat">${y.ucret ? papel(y.ucret) : "Ücretsiz"}</span>
-			<button data-etk="${y.id}|0" ${kapali || !y.yeter ? "disabled" : ""}>Yürü</button><button class="koyu" data-etk="${y.id}|1" ${kapali || !y.taksi ? "disabled" : ""}>Taksi</button></div>`).join("")}`;
-		h += satir("Boğulmaya git", "Ücretsiz", `<button data-bogul="1" ${iste || karYagiyor() ? "disabled" : ""}>Git</button>`);
-		h += satir("Girlband Ol", "Ücretsiz", `<button data-girlband="1" ${iste ? "disabled" : ""}>Git</button>`);
+		const yer = (y, bas) => satir(esc(bas && y.ad.startsWith(bas + " · ") ? y.ad.slice(bas.length + 3) : y.ad),
+			`${y.ucret ? `<span class="fiyat">${papel(y.ucret)}</span>` : ""}<button data-etk="${y.id}|0" ${kapali || !y.yeter ? "disabled" : ""}>Yürü</button><button class="koyu" data-etk="${y.id}|1" ${kapali || !y.taksi ? "disabled" : ""}>Taksi</button>`);
+		h += `<div class="etk-l">`;
+		const yazildi = new Set();
+		for (const y of d.yerler) {
+			const g = ETK_GRUP.find((x) => x[1].includes(y.id));
+			if (!g) h += yer(y);
+			else if (!yazildi.has(g)) {
+				yazildi.add(g);
+				h += `<div class="etk-g"><div class="etk-bas">${g[0]}</div>${d.yerler.filter((x) => g[1].includes(x.id)).map((x) => yer(x, g[0])).join("")}</div>`;
+			}
+		}
+		h += satir("Boğulmaya git", `<button data-bogul="1" ${iste || karYagiyor() ? "disabled" : ""}>Git</button>`);
+		h += satir("Girlband Ol", `<button data-girlband="1" ${iste ? "disabled" : ""}>Git</button>`);
 		if (karakter && typeof window.miniakentHalkaSec === "function" && halkaSimdi() < HALKA_OY_BIT) {
 			const k = HALKA_LIDER.includes(String(karakter).toLowerCase()) ? " disabled" : "";
-			h += satir("Sarı Halka", "Ücretsiz", `<button data-halka="s"${k}>Seç</button>`) + satir("Beyaz Halka", "Ücretsiz", `<button data-halka="b"${k}>Seç</button>`);
+			h += satir("Sarı Halka", `<button data-halka="s"${k}>Seç</button>`) + satir("Beyaz Halka", `<button data-halka="b"${k}>Seç</button>`);
 		}
 		h += `</div>`;
 		h += parkurKutu() + ktSonucKutu();
