@@ -1,8 +1,8 @@
 {
  "elektrik_yok": false,
- "updated": 1798245023,
+ "updated": 1798340837,
  "trains": [
-  1798245000
+  1798340820
  ],
  "residents": [
   {
@@ -132672,7 +132672,11 @@
    "wp": "danismanlik",
    "hobby": "Kitap okumak",
    "queue": 0,
-   "left": 0
+   "left": 0,
+   "look": [
+    0,
+    0
+   ]
   },
   {
    "handle": "@sungerbob_melis",
@@ -151340,7 +151344,11 @@
    "wp": "turizm",
    "hobby": "Yemek yapmak",
    "queue": 0,
-   "left": 0
+   "left": 0,
+   "look": [
+    1,
+    1
+   ]
   },
   {
    "handle": "@arda.cezaa512",
@@ -197154,6 +197162,27 @@
    "look": [
     4,
     0
+   ]
+  },
+  {
+   "handle": "@azraadiance",
+   "arrive": 1798340820,
+   "move": 1798351200,
+   "home": "Doğu Banliyö H Blok, Daire 73",
+   "home_from": 1798351200,
+   "job": [
+    "Etkinlik Koordinatörü",
+    "Miniakent Organizasyon · Miniakent Plaza 4, Kat 7",
+    "office",
+    "plaza4"
+   ],
+   "wp": "organizasyon",
+   "hobby": "Bisiklete binmek",
+   "queue": 0,
+   "left": 0,
+   "look": [
+    1,
+    1
    ]
   }
  ]
