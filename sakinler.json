@@ -1,6 +1,6 @@
 {
  "elektrik_yok": false,
- "updated": 1798340837,
+ "updated": 1798400214,
  "trains": [
   1798340820
  ],
@@ -197184,6 +197184,28 @@
     1,
     1
    ]
+  },
+  {
+   "handle": "@serkangurkan",
+   "arrive": 1798400475,
+   "move": 1798400475,
+   "home": "Doğu Banliyö C Blok, Daire 96",
+   "home_from": 1798400475,
+   "job": [
+    "Hasar Uzmanı",
+    "Miniakent Sigorta A.Ş. · Miniakent Plaza 2, Kat 2",
+    "office",
+    "plaza2"
+   ],
+   "wp": "sigorta",
+   "hobby": "Yüzmek",
+   "queue": 0,
+   "left": 0,
+   "look": [
+    0,
+    0
+   ],
+   "hemen": 1
   }
  ]
 }
