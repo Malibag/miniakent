@@ -644,7 +644,8 @@ try {
 		let profil = {}, izin = {};
 		const anahtar = (h) => h.replace(/^@/, "").toLowerCase().replace(/\./g, ",");
 		// /test802/ (kullanıcı, 2026-11-18): hesap ortak, oyun verisi (durum, etkinlik katılımı, jetski) ve şehir sohbeti t802/ altında ayrı
-		const V8 = "t802/";
+		// Deneme sayfası kendi dalını window.miniakentVeriDal ile verir (kullanıcı, 2026-12-27: test803 canlı veriye dokunmaz)
+		const V8 = window.miniakentVeriDal || "t802/";
 		// onaylar (kullanıcı, 2026-11-11; 6563 s. Kanun, Ticari İletişim Yönetmeliği m.7 ve m.13): güncel durum oyuncu/<uid>/izin/<tür>
 		// (verildiği an ya da yok); her açma ve kapatma izin_gecmis/<uid>'e tarih, e-posta ve kaynakla ayrı satır olarak eklenir.
 		// Geçmiş yalnız eklenir, değiştirilemez ve hesap silinse de kalır (ispat için, onay bittikten sonra 3 yıl).
@@ -806,7 +807,7 @@ try {
 				pDonem = d;
 				if (pBirak) pBirak();
 				window.miniakentParkurSira = {};
-				pBirak = onValue(ref(db, "t802/jetski_parkur/" + d), (s) => {
+				pBirak = onValue(ref(db, V8 + "jetski_parkur/" + d), (s) => {
 					window.miniakentParkurSira = s.val() || {};
 					window.miniakentParkurSurum = (window.miniakentParkurSurum || 0) + 1;
 				}, (e) => console.warn("parkur", e));
@@ -818,7 +819,7 @@ try {
 				pDinle();
 				const k = anahtar(karakter), eski = (window.miniakentParkurSira || {})[k];
 				if (eski && +eski.p >= p) return Promise.resolve();
-				return set(ref(db, "t802/jetski_parkur/" + pDonem + "/" + k), { p: p, t: serverTimestamp() })
+				return set(ref(db, V8 + "jetski_parkur/" + pDonem + "/" + k), { p: p, t: serverTimestamp() })
 					.catch((e) => console.warn("parkur", e));
 			};
 		}
@@ -836,6 +837,16 @@ try {
 			if (c && c.son === bugun) return;  // bugün zaten sayıldı
 			return { son: bugun, seri: c && c.son === trGun(miniakentSimdi() - 86400000) ? c.seri + 1 : 1, gun: (c ? c.gun : 0) + 1 };
 		}).catch((e) => console.warn("giris", e));
+		// sekme kapanmadan gün değişirse giriş yeniden sayılır: sayfaya dönünce ya da dokununca (açık unutulan sekme sayılmaz)
+		let sayilanGun = "";
+		const gunSay = () => {
+			const bugun = trGun(miniakentSimdi());
+			if (!karakter || !auth.currentUser || sayilanGun === bugun) return;
+			sayilanGun = bugun;
+			seriSay(auth.currentUser.uid);
+		};
+		document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") gunSay(); });
+		document.addEventListener("pointerdown", gunSay, true);
 		const premiumDinle = () => {
 			if (premiumBirak) premiumBirak();
 			premiumBirak = null;
@@ -852,7 +863,7 @@ try {
 		// yet/<k>/<kurs> = true (tamamlanan) · gider/<k>/<id> {n, ne, t} (kurs ücreti; iptal iadesi eksi).
 		// Oyuna window.miniakent802Veri (ekonomi.gd: kadro, alan günleri, gider), ekrana window.m802 verilir.
 		const t802Ac = () => {
-			const M8 = window.M802, K = anahtar(karakter), P = "t802/";
+			const M8 = window.M802, K = anahtar(karakter), P = V8;
 			// Panel (2026-11-21): panel/<k>/<id> {s görev, c yol, b başlangıç, bit bitiş (ms), e enerji, u uzmanlık %, r sonuç
 			// {ok, bg, p}} · sef/<iş yeri> {k, b, n} (tek koltuk) · sef_aday/g<gün>/<iş yeri>/<k> {bg, t}
 			const v = { is: {}, uzm: {}, basvuru: {}, gider: {}, kurs: null, yet: {}, panel: {}, sef: {}, sefAday: {}, favori: {} }, gelen = new Set();
@@ -1044,11 +1055,11 @@ try {
 		const oyuncuDinle = (u) => {
 			if (oyuncuBirak) oyuncuBirak();
 			oyuncuBirak = null;
-			karakter = ""; giris = null; profil = {}; izin = {}; gorunum = "";
+			karakter = ""; giris = null; profil = {}; izin = {}; gorunum = ""; sayilanGun = "";
 			premiumDinle();
 			window.miniakentEkonomi = false;
 			if (u) {
-				let sayildi = false, ekoBakildi = false;
+				let ekoBakildi = false;
 				oyuncuBirak = onValue(ref(db, "oyuncu/" + u.uid), (s) => {
 					const v = s.val() || {};
 					giris = v.giris || null;
@@ -1060,7 +1071,7 @@ try {
 						premiumDinle();
 						if (karakter) dogrulandi();
 					}
-					if (karakter && !sayildi) { sayildi = true; seriSay(u.uid); }
+					if (!sayilanGun) gunSay();
 					if (karakter && !ekoBakildi) { ekoBakildi = true; ekonomiAc(u.uid); }
 					oturum();
 					sehirde();
@@ -2901,7 +2912,7 @@ body.gece #mkb .ikili .hayir, body.gece #mkb .sekmeler button { border-color: va
 	// Aynı yerdekiler tek kutuda, satır tek: ad + düğmeler, "Ücretsiz" ve açıklama yazılmaz (kullanıcı, 2026-12-26).
 	// Gruplar uygulamadaki finans_sigdir.gd GRUPLAR ile AYNI: biri değişirse öteki de değişir.
 	const ETK_GRUP = [
-		["Su Sporları Merkezi", ["jetski", "jetski_p", "banana"]],
+		["Su Sporları Merkezi", ["jetski", "jetski_p", "banana", "parasailing"]],
 		["Lunapark", ["lunapark", "luna_dolap", "luna_atli", "luna_gemi", "luna_salincak", "luna_kule", "luna_oto"]],
 		["Yılbaşı Ağacı", ["kartopu", "kartopu_mac", "kardan_adam"]]];
 	function etkinlikUretim(d, adi, iste) {
@@ -4177,7 +4188,7 @@ body.gece #mkb .ikili .hayir, body.gece #mkb .sekmeler button { border-color: va
 		</script>
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index-v202612260450.pck":11704904,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"mainPack":"index-v202612260450.pck"};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"mainPack":"index-v202612272210.pck","fileSizes":{"index-v202612272210.pck":11745968,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
