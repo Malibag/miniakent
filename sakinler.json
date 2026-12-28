@@ -1,6 +1,6 @@
 {
  "elektrik_yok": false,
- "updated": 1798492367,
+ "updated": 1798492846,
  "trains": [
   1798427700
  ],
@@ -197429,6 +197429,28 @@
    "left": 0,
    "look": [
     4,
+    0
+   ],
+   "hemen": 1
+  },
+  {
+   "handle": "@tankufuk",
+   "arrive": 1798493400,
+   "move": 1798493400,
+   "home": "Batı Banliyö D Blok, Daire 13",
+   "home_from": 1798493400,
+   "job": [
+    "Demirci",
+    "Miniakent Yapı Mühendislik A.Ş. · Miniakent AVM şantiyesi",
+    "area",
+    "site"
+   ],
+   "wp": "santiye",
+   "hobby": "Kuşları izlemek",
+   "queue": 0,
+   "left": 0,
+   "look": [
+    3,
     0
    ],
    "hemen": 1
