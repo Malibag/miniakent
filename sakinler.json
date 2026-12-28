@@ -1,6 +1,6 @@
 {
  "elektrik_yok": false,
- "updated": 1798448029,
+ "updated": 1798457215,
  "trains": [
   1798427700
  ],
@@ -197391,6 +197391,24 @@
     1,
     1
    ],
+   "hemen": 1
+  },
+  {
+   "handle": "@cgrysl_",
+   "arrive": 1798457400,
+   "move": 1798457400,
+   "home": "Doğu Banliyö I Blok, Daire 27",
+   "home_from": 1798457400,
+   "job": [
+    "Kameraman",
+    "Miniakent Medya Yapım · Miniakent Plaza 2, Kat 4",
+    "office",
+    "plaza2"
+   ],
+   "wp": "medya",
+   "hobby": "Bahçe işleri",
+   "queue": 0,
+   "left": 0,
    "hemen": 1
   }
  ]
