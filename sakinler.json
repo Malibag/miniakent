@@ -1,6 +1,6 @@
 {
  "elektrik_yok": false,
- "updated": 1798457215,
+ "updated": 1798492367,
  "trains": [
   1798427700
  ],
@@ -197409,6 +197409,28 @@
    "hobby": "Bahçe işleri",
    "queue": 0,
    "left": 0,
+   "hemen": 1
+  },
+  {
+   "handle": "@ahmet_bstnc",
+   "arrive": 1798492650,
+   "move": 1798492650,
+   "home": "Doğu Banliyö I Blok, Daire 39",
+   "home_from": 1798492650,
+   "job": [
+    "Oyun Tasarımcısı",
+    "Miniakent Oyun Stüdyosu · Miniakent Plaza 2, Kat 5",
+    "office",
+    "plaza2"
+   ],
+   "wp": "oyun",
+   "hobby": "Bahçe işleri",
+   "queue": 0,
+   "left": 0,
+   "look": [
+    4,
+    0
+   ],
    "hemen": 1
   }
  ]
