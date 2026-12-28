@@ -1,6 +1,6 @@
 {
  "elektrik_yok": false,
- "updated": 1798427712,
+ "updated": 1798448029,
  "trains": [
   1798427700
  ],
@@ -197370,6 +197370,28 @@
     1,
     1
    ]
+  },
+  {
+   "handle": "@irem_gny57",
+   "arrive": 1798449075,
+   "move": 1798449075,
+   "home": "Batı Banliyö D Blok, Daire 7",
+   "home_from": 1798449075,
+   "job": [
+    "Ekskavatör Operatörü",
+    "Miniakent Yapı Mühendislik A.Ş. · Miniakent AVM şantiyesi",
+    "area",
+    "site"
+   ],
+   "wp": "santiye",
+   "hobby": "Resim yapmak",
+   "queue": 0,
+   "left": 0,
+   "look": [
+    1,
+    1
+   ],
+   "hemen": 1
   }
  ]
 }
