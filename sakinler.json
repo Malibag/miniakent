@@ -1,6 +1,6 @@
 {
  "elektrik_yok": false,
- "updated": 1798567369,
+ "updated": 1798571753,
  "trains": [
   1798511400
  ],
@@ -196175,6 +196175,28 @@
    "left": 0,
    "look": [
     4,
+    0
+   ],
+   "hemen": 1
+  },
+  {
+   "handle": "@serhatyasminn",
+   "arrive": 1798572075,
+   "move": 1798572075,
+   "home": "Balıkçı Koyu No 25",
+   "home_from": 1798572075,
+   "job": [
+    "Vardiya Amiri",
+    "Miniakent Ton Balığı Fabrikası · Balıkçı Koyu",
+    "shop",
+    "ton_fabrika"
+   ],
+   "wp": "ton_fabrika",
+   "hobby": "Bahçe işleri",
+   "queue": 0,
+   "left": 0,
+   "look": [
+    3,
     0
    ],
    "hemen": 1
