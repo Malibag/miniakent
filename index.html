@@ -226,6 +226,8 @@ function gtag() { dataLayer.push(arguments); }
 	window.miniakentOlay = function (ad, bilgi) {
 		try { gtag("event", ad, bilgi || {}); } catch (e) {}
 	};
+	// açılan ekran: adlar uygulamadakiyle aynı (ana_ekran.gd _istat_ekran), üç platform Analytics'te birleşsin (2026-12-29)
+	window.miniakentEkran = function (ad) { window.miniakentOlay("screen_view", {screen_name: ad}); };
 	// çerez seçimi sonradan Hesap Ayarları > Çerez Tercihleri'nden değişir (kullanıcı, 2026-11-11); kapatınca Analytics
 	// çerezleri (_ga) silinir
 	window.miniakentCerez = function (acik) {
@@ -3171,6 +3173,7 @@ body.gece #mkb .ikili .hayir, body.gece #mkb .sekmeler button { border-color: va
 			try { localStorage.setItem("mkb_sekme", ad); } catch (e) {}
 		}
 		sayfaAd = ad; kostumAcik = false; binaTum = {};
+		window.miniakentEkran("kart_" + ad);
 		if (ayarlarAcik) ayarlarAc(false);   // kart, profil ve "Şu an şehirde" aynı anda açık kalmaz (kullanıcı, 2026-11-17)
 		if (sehirdeAcik) sehirdeAc(false);
 		$("mkb-pano").classList.toggle("ustten", S8 && ad === "panel");   // Panel üstten iner (kullanıcı, 2026-11-25)
@@ -3240,7 +3243,7 @@ body.gece #mkb .ikili .hayir, body.gece #mkb .sekmeler button { border-color: va
 		} else if (window.miniakentFoto) window.miniakentFoto("bitir");
 		arayuz();
 	};
-	$("mkb-foto").addEventListener("click", () => fotoKipAc(true));
+	$("mkb-foto").addEventListener("click", () => { window.miniakentEkran("foto"); fotoKipAc(true); });
 	$("mkb-fk-kapat").addEventListener("click", () => fotoKipAc(false));
 	$("mkb-fo-kapat").addEventListener("click", () => fotoKipAc(false));
 	$("mkb-fk-adlar").addEventListener("click", (e) => {
@@ -3491,6 +3494,7 @@ body.gece #mkb .ikili .hayir, body.gece #mkb .sekmeler button { border-color: va
 	// kapanırken sağa kayar, sonra gizlenir. "Şu an şehirde" açıkken açılırsa o kapanır.
 	let ayarlarAcik = false;
 	function ayarlarAc(ac) {
+		if (ac && !ayarlarAcik) window.miniakentEkran("ayarlar");
 		ayarlarAcik = ac;
 		const a = $("mkb-ayarlar");
 		$("mkb-disli").setAttribute("aria-expanded", String(ac));
@@ -3609,6 +3613,7 @@ body.gece #mkb .ikili .hayir, body.gece #mkb .sekmeler button { border-color: va
 	const sehirdeAc = (ac) => {
 		if (ac && ayarlarAcik) ayarlarAc(false);
 		if (ac && sayfaAd) kapat();   // kart, profil ve bu panel aynı anda açık kalmaz (kullanıcı, 2026-11-17)
+		if (ac && !sehirdeAcik) window.miniakentEkran("su_an_sehirde");
 		sehirdeAcik = ac;
 		$("mkb-sehirde").classList.toggle("acik", ac);
 		$("mkb-sehirde").setAttribute("aria-hidden", String(!ac));
@@ -3653,7 +3658,7 @@ body.gece #mkb .ikili .hayir, body.gece #mkb .sekmeler button { border-color: va
 		$("mkb-favori-p").classList.toggle("acik", a);
 		$("mkb-favori-p").setAttribute("aria-hidden", String(!a));
 		$("mkb-favori").setAttribute("aria-expanded", String(a));
-		if (a) favoriCiz();
+		if (a) { window.miniakentEkran("favoriler"); favoriCiz(); }
 	}
 	// Panel rozeti (kullanıcı, 2026-11-25): biten görevlerin sonucu + o gün çıkan yeni görevler; Panel açılınca sıfırlanır
 	function panelGorulen() { try { return JSON.parse(localStorage.getItem("m802_panel_gor") || "{}"); } catch (e) { return {}; } }
@@ -3978,6 +3983,7 @@ body.gece #mkb .ikili .hayir, body.gece #mkb .sekmeler button { border-color: va
 	}
 	function sohbetAc(ac) {
 		if (ac) {
+			window.miniakentEkran("sohbet");
 			if (sayfaAd) kapat();
 			if (ayarlarAcik) ayarlarAc(false);
 			if (sehirdeAcik) sehirdeAc(false);
