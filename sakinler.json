@@ -1,6 +1,6 @@
 {
  "elektrik_yok": false,
- "updated": 1798511424,
+ "updated": 1798563681,
  "trains": [
   1798511400
  ],
@@ -196134,6 +196134,28 @@
    "hobby": "Uçurtma uçurmak",
    "queue": 0,
    "left": 0
+  },
+  {
+   "handle": "@ibrahimcrk",
+   "arrive": 1798564275,
+   "move": 1798564275,
+   "home": "Doğu Banliyö A Blok, Daire 37",
+   "home_from": 1798564275,
+   "job": [
+    "E-Ticaret Uzmanı",
+    "Miniakent E-Ticaret A.Ş. · Miniakent Plaza 2, Kat 8",
+    "office",
+    "plaza2"
+   ],
+   "wp": "eticaret",
+   "hobby": "Bahçe işleri",
+   "queue": 0,
+   "left": 0,
+   "look": [
+    4,
+    0
+   ],
+   "hemen": 1
   }
  ]
 }
