@@ -1,6 +1,6 @@
 {
  "elektrik_yok": false,
- "updated": 1798563681,
+ "updated": 1798567369,
  "trains": [
   1798511400
  ],
@@ -196149,6 +196149,28 @@
    ],
    "wp": "eticaret",
    "hobby": "Bahçe işleri",
+   "queue": 0,
+   "left": 0,
+   "look": [
+    4,
+    0
+   ],
+   "hemen": 1
+  },
+  {
+   "handle": "@burakerddgnn",
+   "arrive": 1798567875,
+   "move": 1798567875,
+   "home": "Doğu Banliyö A Blok, Daire 56",
+   "home_from": 1798567875,
+   "job": [
+    "Redaktör",
+    "Miniakent Yayınevi · Miniakent Plaza, Kat 11",
+    "office",
+    "plaza"
+   ],
+   "wp": "yayinevi",
+   "hobby": "Gitar çalmak",
    "queue": 0,
    "left": 0,
    "look": [
