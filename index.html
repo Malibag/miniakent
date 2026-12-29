@@ -1113,62 +1113,72 @@ try {
 		fa.onAuthStateChanged(auth, oyuncuDinle);
 		const css = document.createElement("style");
 		css.textContent = `
+#kontrol { --zemin: #fff6e4; --alan: #fbe9cb; --yazi: #162132; --soluk: #5d6680; --kenar: #162132; --cizgi: #cdb79d; --hata: #b23b2e; --bag: #1f5fa8; }
+body.gece #kontrol { --zemin: #22304f; --alan: #2c3b5e; --yazi: #fbe9cb; --soluk: #a9b3c7; --kenar: #0b1220; --hata: #ff9d8a; --bag: #8fbaf0; color-scheme: dark; }
 #kontrol { position: fixed; inset: 0; z-index: 50; display: flex; align-items: flex-start; justify-content: center;
 	box-sizing: border-box; padding: 16px 0; overflow-y: auto; overscroll-behavior: contain;
-	background: rgba(20, 18, 15, 0.55); font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; }
+	background: rgba(22, 33, 50, 0.55); font-weight: 600; font-family: 'Nunito', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; }
 #kontrol[hidden], #kontrol [hidden] { display: none !important; }
 #kontrol .kutu { margin: auto 0; flex: none; }
-#kontrol .ek { margin-top: 14px; padding-top: 12px; border-top: 1px dashed #cfc5b4; }
-#kontrol .ek-baslik { margin: 0 0 4px; font-size: 13px; color: #776d60; text-align: center; }
-#kontrol .etiket { display: block; margin: 8px 0 4px; font-size: 13px; color: #776d60; }
+#kontrol .ek { margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--cizgi); }
+#kontrol .ek-baslik { margin: 0 0 4px; font-size: 13px; color: var(--soluk); text-align: center; }
+#kontrol .etiket { display: block; margin: 8px 0 4px; font-size: 13px; color: var(--soluk); }
 #kontrol .cins { display: flex; gap: 8px; }
-#kontrol .cins button { flex: 1; padding: 9px; border: 1px solid #cfc5b4; border-radius: 10px; background: #fff; color: #2a2620; font-size: 15px; cursor: pointer; }
-#kontrol .cins button.secili { border-color: #2a2620; background: #2a2620; color: #faf5eb; }
-#kontrol label.onay { display: flex; gap: 8px; align-items: flex-start; margin: 10px 0 0; font-size: 12.5px; line-height: 1.4; color: #2a2620; cursor: pointer; }
-#kontrol label.onay input { width: 18px; height: 18px; flex: none; margin: 1px 0 0; padding: 0; }
-#kontrol label.onay a { color: #1f5fa8; }
+#kontrol .cins button { flex: 1; padding: 9px; border: 2px solid var(--kenar); border-radius: 12px; background: var(--alan); color: var(--yazi); font-size: 15px; cursor: pointer; }
+#kontrol .cins button.secili { background: var(--yazi); color: var(--zemin); }
+#kontrol label.onay { display: flex; gap: 8px; align-items: flex-start; margin: 10px 0 0; font-size: 12.5px; line-height: 1.4; color: var(--yazi); cursor: pointer; }
+#kontrol label.onay input { accent-color: var(--yazi); width: 18px; height: 18px; flex: none; margin: 1px 0 0; padding: 0; }
+#kontrol label.onay a { color: var(--bag); }
 #kontrol label.onay.zorunlu { margin: 12px 0 10px; }
-#kontrol .aydinlatma { margin: 8px 0 0; font-size: 12.5px; line-height: 1.4; color: #776d60; text-align: center; }
+#kontrol .aydinlatma { margin: 8px 0 0; font-size: 12.5px; line-height: 1.4; color: var(--soluk); text-align: center; }
 #kontrol .silindi p { margin: 4px 0 0; font-size: 14px; line-height: 1.45; text-align: center; }
 #kontrol .sil p { margin: 4px 0 8px; font-size: 14px; line-height: 1.45; text-align: center; }
 #kontrol .ikili { display: flex; gap: 8px; margin-top: 16px; }
 #kontrol .ikili button { flex: 1; padding: 11px; border-radius: 12px; font-size: 15px; cursor: pointer; }
-#kontrol .vazgec { border: 1px solid #2a2620; background: none; color: #2a2620; }
-#kontrol .sil-onay { border: 0; background: #b23b2e; color: #fff; }
+#kontrol .vazgec { border: 2px solid var(--yazi); background: none; color: var(--yazi); }
+#kontrol .sil-onay { border: 2px solid var(--kenar); background: #b23b2e; color: #fff; }
 #kontrol .sil-onay:disabled { opacity: 0.6; }
 #kontrol .kutu { position: relative; width: min(340px, calc(100vw - 32px)); box-sizing: border-box; padding: 22px 20px 18px;
-	border-radius: 14px; background: #faf5eb; color: #2a2620; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35); }
-#kontrol h2 { margin: 0; font-size: 19px; text-align: center; }
-#kontrol .kim { margin: 2px 0 14px; font-size: 14px; color: #776d60; text-align: center; }
-#kontrol .kapat { position: absolute; top: 8px; right: 10px; border: 0; background: none; font-size: 24px; color: #776d60; cursor: pointer; }
+	border: 3px solid var(--kenar); border-radius: 22px; background: var(--zemin); color: var(--yazi); box-shadow: 0 4px 0 var(--kenar); }
+#kontrol h2 { margin: 0; font: 600 21px 'Fredoka', 'Nunito', system-ui, sans-serif; text-align: center; }
+#kontrol button, #kontrol input { font-family: inherit; }
+#kontrol button, #kontrol a.gonder { font-weight: 800; }
+#kontrol .kim { margin: 2px 0 14px; font-size: 14px; color: var(--soluk); text-align: center; }
+#kontrol .kapat { position: absolute; top: 8px; right: 10px; border: 0; background: none; font-size: 24px; color: var(--soluk); cursor: pointer; }
 #kontrol .alt { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 12px; padding-top: 14px;
-	border-top: 1px dashed #cfc5b4; font-size: 14px; color: #776d60; }
-#kontrol .alt .kayit { padding: 8px 18px; border: 1px solid #2a2620; border-radius: 10px; background: none; color: #2a2620; font-size: 14px; cursor: pointer; }
-#kontrol .simdilik { display: block; margin: 14px auto 0; border: 0; background: none; color: #776d60; font-size: 14px; font-weight: 600; cursor: pointer; }
-#kontrol label { display: block; margin: 8px 0 4px; font-size: 13px; color: #776d60; }
-#kontrol input { width: 100%; box-sizing: border-box; padding: 10px; border: 1px solid #cfc5b4; border-radius: 10px; font-size: 16px; background: #fff; color: #2a2620; }
-#kontrol .gonder { width: 100%; margin-top: 16px; padding: 11px; border: 0; border-radius: 12px; background: #2a2620; color: #faf5eb; font-size: 15px; cursor: pointer; }
+	border-top: 1px dashed var(--cizgi); font-size: 14px; color: var(--soluk); }
+#kontrol .alt .kayit { padding: 8px 18px; border: 2px solid var(--yazi); border-radius: 12px; background: none; color: var(--yazi); font-size: 14px; cursor: pointer; }
+#kontrol .simdilik { display: block; margin: 14px auto 0; border: 0; background: none; color: var(--soluk); font-size: 14px; font-weight: 600; cursor: pointer; }
+#kontrol label { display: block; margin: 8px 0 4px; font-size: 13px; color: var(--soluk); }
+#kontrol input { width: 100%; box-sizing: border-box; padding: 10px; border: 2px solid var(--kenar); border-radius: 12px; font-size: 16px; background: var(--alan); color: var(--yazi); }
+#kontrol .gonder { width: 100%; margin-top: 16px; padding: 11px; border: 2px solid var(--kenar); border-radius: 12px; background: var(--yazi); color: var(--zemin); font-size: 15px; cursor: pointer; }
 #kontrol .gonder:disabled { opacity: 0.6; }
-#kontrol .profil-sil { display: block; margin: 10px 0 0; border: 0; background: none; color: #b0413e; font-size: 13px; text-decoration: underline; cursor: pointer; }
-#kontrol .takip-et { display: block; margin: 12px auto 0; text-align: center; color: #2a2620; font-size: 13px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
-#kontrol .unuttum { display: block; margin: 10px auto 0; border: 0; background: none; color: #776d60; font-size: 13px; text-decoration: underline; cursor: pointer; }
+#kontrol .profil-sil { display: block; margin: 10px 0 0; border: 0; background: none; color: var(--hata); font-size: 13px; text-decoration: underline; cursor: pointer; }
+#kontrol .takip-et { display: block; margin: 12px auto 0; text-align: center; color: var(--yazi); font-size: 13px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+#kontrol .unuttum { display: block; margin: 10px auto 0; border: 0; background: none; color: var(--soluk); font-size: 13px; text-decoration: underline; cursor: pointer; }
 #kontrol .mesaj { min-height: 18px; margin-top: 10px; font-size: 13px; text-align: center; }
-#kontrol .mesaj.hata { color: #b23b2e; }
+#kontrol .mesaj.hata { color: var(--hata); }
 #kontrol .bekle p { margin: 10px 0 0; font-size: 14px; line-height: 1.45; text-align: center; }
-#kontrol .bekle .uyari { padding: 10px 12px; border: 1px solid #e6c77a; border-radius: 10px; background: #fff3d6; font-weight: 600; }
-#kontrol .bekle .not { font-size: 12.5px; color: #776d60; }
+#kontrol .bekle .uyari { padding: 10px 12px; border: 2px solid var(--kenar); border-radius: 12px; background: #f3d58a; color: #162132; font-weight: 800; }
+#kontrol .bekle .not { font-size: 12.5px; color: var(--soluk); }
 #kontrol .dogrula p { margin: 0 0 12px; font-size: 14px; line-height: 1.45; text-align: center; }
 #kontrol .kod-satir { display: flex; gap: 8px; margin-bottom: 4px; }
-#kontrol .kopyala { flex: none; padding: 0 14px; border: 1px solid #2a2620; border-radius: 12px; background: none; color: #2a2620; font-size: 14px; cursor: pointer; }
-#kontrol .dogrula .kod { flex: 1; padding: 10px; border: 2px dashed #cfc5b4; border-radius: 12px; text-align: center;
+#kontrol .kopyala { flex: none; padding: 0 14px; border: 2px solid var(--yazi); border-radius: 12px; background: none; color: var(--yazi); font-size: 14px; cursor: pointer; }
+#kontrol .dogrula .kod { flex: 1; padding: 10px; border: 2px dashed var(--cizgi); border-radius: 12px; text-align: center;
 	font: 700 30px ui-monospace, Menlo, Consolas, monospace; letter-spacing: .2em; user-select: all; }
 #kontrol a.gonder { display: block; box-sizing: border-box; text-align: center; text-decoration: none; }
-#kontrol .sil .not { margin: 4px 0 0 26px; font-size: 12.5px; color: #776d60; }
-#kontrol .dogrula .not { margin: 12px 0 0; font-size: 12.5px; color: #776d60; }
+#kontrol .sil .not { margin: 4px 0 0 26px; font-size: 12.5px; color: var(--soluk); }
+#kontrol .dogrula .not { margin: 12px 0 0; font-size: 12.5px; color: var(--soluk); }
 #kontrol .bul p { margin: 4px 0 12px; font-size: 14px; line-height: 1.45; text-align: center; }
-#kontrol .oneri { margin-top: 4px; border: 1px solid #cfc5b4; border-radius: 10px; overflow: hidden; background: #fff; }
-#kontrol .oneri button { display: block; width: 100%; padding: 9px 10px; border: 0; border-bottom: 1px solid #eee4d3; background: none;
-	color: #2a2620; font-size: 15px; text-align: left; cursor: pointer; }
+#kontrol .oneri { margin-top: 4px; border: 2px solid var(--kenar); border-radius: 12px; overflow: hidden; background: var(--alan); }
+#kontrol .oneri button { display: block; width: 100%; padding: 9px 10px; border: 0; border-bottom: 1px dashed var(--cizgi); background: none;
+	color: var(--yazi); font-size: 15px; text-align: left; cursor: pointer; }
+#kontrol .sifre-k { position: relative; }
+#kontrol .sifre-k input { padding-right: 46px; }
+#kontrol .goz { position: absolute; top: 0; right: 0; bottom: 0; width: 44px; display: grid; place-items: center; padding: 0; border: 0; background: none; color: var(--yazi); cursor: pointer; }
+#kontrol input[hidden] + .goz { display: none; }
+#kontrol .goz svg { width: 22px; height: 22px; }
+#kontrol .goz[aria-pressed="true"] .cizik { display: none; }
 #kontrol .oneri button:last-child { border-bottom: 0; }`;
 		document.head.appendChild(css);
 		const pen = document.createElement("div");
@@ -1178,6 +1188,12 @@ try {
 		// klavye açılıp kapandıkça görüntü yeniden kuruluyor, bellek taşıyordu). Pencere kapanınca çizim sürer.
 		new MutationObserver(() => { if (window.miniakentCizim) window.miniakentCizim(pen.hidden); })
 			.observe(pen, { attributes: true, attributeFilter: ["hidden"] });
+		// şifre alanlarının sağındaki göz düğmesi (kullanıcı, 2026-12-27): dokununca şifre görünür, yeniden dokununca gizlenir
+		const GOZ = '<button type="button" class="goz" aria-label="Şifreyi göster" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="cizik" d="M4 3.5l16 17"/></svg></button>';
+		const gozAyarla = (g, acik) => { g.previousElementSibling.type = acik ? "text" : "password"; g.setAttribute("aria-pressed", acik); };
+		const sifreGizle = () => pen.querySelectorAll(".goz").forEach((g) => gozAyarla(g, false));
+		pen.addEventListener("click", (e) => { const g = e.target.closest(".goz"); if (g) gozAyarla(g, g.getAttribute("aria-pressed") !== "true"); });
+		new MutationObserver(sifreGizle).observe(pen, { attributes: true, attributeFilter: ["hidden"] });
 		pen.innerHTML = `<form class="kutu" novalidate>
 	<button type="button" class="kapat" aria-label="Kapat">×</button>
 	<h2></h2>
@@ -1187,9 +1203,9 @@ try {
 	<label for="kontrol-eposta">E-posta</label>
 	<input id="kontrol-eposta" type="email" autocomplete="email" required>
 	<label for="kontrol-sifre">Şifre</label>
-	<input id="kontrol-sifre" type="password" autocomplete="current-password" required>
+	<div class="sifre-k"><input id="kontrol-sifre" type="password" autocomplete="current-password" required>${GOZ}</div>
 	<label for="kontrol-sifre2" class="kayitta" hidden>Şifre tekrar</label>
-	<input id="kontrol-sifre2" class="kayitta" type="password" autocomplete="new-password" hidden>
+	<div class="sifre-k"><input id="kontrol-sifre2" class="kayitta" type="password" autocomplete="new-password" hidden>${GOZ}</div>
 	</div>
 	<div class="ek" hidden>
 		<p class="ek-baslik">İstersen şimdi doldur, istersen sonra profilinden</p>
@@ -1219,7 +1235,7 @@ try {
 	<div class="sil" hidden>
 		<p class="sil-yazi"></p>
 		<label for="kontrol-sifre3" class="sil-sifre">Şifren</label>
-		<input id="kontrol-sifre3" class="sil-sifre" type="password" autocomplete="current-password">
+		<div class="sifre-k"><input id="kontrol-sifre3" class="sil-sifre" type="password" autocomplete="current-password">${GOZ}</div>
 		<label class="onay sil-karakter"><input type="checkbox" id="kontrol-karakter-sil"><span>Karakterimi de şehirden çıkar</span></label>
 		<p class="not sil-karakter">Geri dönmek istersen @miniakent'e yazman yeterli.</p>
 		<div class="ikili"><button type="button" class="vazgec">Vazgeç</button><button type="button" class="sil-onay"></button></div>
@@ -1385,6 +1401,7 @@ try {
 			kayitDugme.textContent = k ? "Giriş Yap" : "Kayıt Ol";
 			sifre.autocomplete = k ? "new-password" : "current-password";
 			sifre2.value = "";
+			sifreGizle();
 			q(".sil").hidden = q(".bekle").hidden = q(".silindi").hidden = true;
 			q("#kontrol-aydinlatma").checked = false;
 			if (k) ekDoldur({}, {});         // kayıt ekranı boş gelir, kutular işaretsiz
