@@ -1,6 +1,6 @@
 {
  "elektrik_yok": false,
- "updated": 1798588823,
+ "updated": 1798632949,
  "trains": [
   1798588800
  ],
@@ -143102,7 +143102,7 @@
    "handle": "@buhrajoh",
    "arrive": 1794175560,
    "move": 1794204000,
-   "home": "Batı Banliyö D Blok, Daire 55",
+   "home": "Balıkçı Koyu No 9",
    "home_from": 1794204000,
    "job": [
     "Gıda Teknisyeni",
@@ -143117,6 +143117,12 @@
    "look": [
     4,
     0
+   ],
+   "eski_ev": [
+    [
+     "Batı Banliyö D Blok, Daire 55",
+     1798633275
+    ]
    ]
   },
   {
@@ -196344,6 +196350,28 @@
    "hobby": "Uçurtma uçurmak",
    "queue": 0,
    "left": 0
+  },
+  {
+   "handle": "@benbimartiolsam",
+   "arrive": 1798633275,
+   "move": 1798633275,
+   "home": "Doğu Banliyö E Blok, Daire 111",
+   "home_from": 1798633275,
+   "job": [
+    "Oyun Tasarımcısı",
+    "Miniakent Oyun Stüdyosu · Miniakent Plaza 2, Kat 5",
+    "office",
+    "plaza2"
+   ],
+   "wp": "oyun",
+   "hobby": "Satranç",
+   "queue": 0,
+   "left": 0,
+   "look": [
+    4,
+    0
+   ],
+   "hemen": 1
   }
  ]
 }
