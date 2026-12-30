@@ -1,6 +1,6 @@
 {
  "elektrik_yok": false,
- "updated": 1798649389,
+ "updated": 1798661747,
  "trains": [
   1798588800
  ],
@@ -196413,6 +196413,28 @@
    "left": 0,
    "look": [
     0,
+    0
+   ],
+   "hemen": 1
+  },
+  {
+   "handle": "@u_bozkurt_",
+   "arrive": 1798662075,
+   "move": 1798662075,
+   "home": "Doğu Banliyö E Blok, Daire 143",
+   "home_from": 1798662075,
+   "job": [
+    "Tercüman",
+    "Miniakent Çeviri Bürosu · Miniakent Plaza 3, Kat 12",
+    "office",
+    "plaza3"
+   ],
+   "wp": "ceviri",
+   "hobby": "Bahçe işleri",
+   "queue": 0,
+   "left": 0,
+   "look": [
+    4,
     0
    ],
    "hemen": 1
