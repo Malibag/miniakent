@@ -1,6 +1,6 @@
 {
  "elektrik_yok": false,
- "updated": 1798639369,
+ "updated": 1798649389,
  "trains": [
   1798588800
  ],
@@ -196391,6 +196391,28 @@
    "left": 0,
    "look": [
     4,
+    0
+   ],
+   "hemen": 1
+  },
+  {
+   "handle": "@atilla",
+   "arrive": 1798649775,
+   "move": 1798649775,
+   "home": "Doğu Banliyö E Blok, Daire 141",
+   "home_from": 1798649775,
+   "job": [
+    "Veri Analisti",
+    "Miniakent Beta Yazılım A.Ş. · Miniakent Plaza 3, Kat 5",
+    "office",
+    "plaza3"
+   ],
+   "wp": "beta_yazilim",
+   "hobby": "Fotoğraf çekmek",
+   "queue": 0,
+   "left": 0,
+   "look": [
+    0,
     0
    ],
    "hemen": 1
