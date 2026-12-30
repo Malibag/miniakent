@@ -1,6 +1,6 @@
 {
  "elektrik_yok": false,
- "updated": 1798632949,
+ "updated": 1798639369,
  "trains": [
   1798588800
  ],
@@ -196365,6 +196365,28 @@
    ],
    "wp": "oyun",
    "hobby": "Satranç",
+   "queue": 0,
+   "left": 0,
+   "look": [
+    4,
+    0
+   ],
+   "hemen": 1
+  },
+  {
+   "handle": "@m.u.s.1.0",
+   "arrive": 1798639875,
+   "move": 1798639875,
+   "home": "Doğu Banliyö J Blok, Daire 138",
+   "home_from": 1798639875,
+   "job": [
+    "Veri Analisti",
+    "Miniakent Veri Analitiği A.Ş. · Miniakent Plaza 4, Kat 11",
+    "office",
+    "plaza4"
+   ],
+   "wp": "veri",
+   "hobby": "Fotoğraf çekmek",
    "queue": 0,
    "left": 0,
    "look": [
