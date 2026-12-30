@@ -1938,12 +1938,12 @@
    "home": "Akasya Sokağı No 2, Daire 6",
    "home_from": 1792735200,
    "job": [
-    "Aşçı",
-    "Grand Miniakent Oteli",
-    "hotel",
-    ""
+    "Bakım Teknisyeni",
+    "Miniakent Fabrikası 3 · Sanayi Bölgesi",
+    "shop",
+    "fabrika_c"
    ],
-   "wp": "otel",
+   "wp": "fabrika_c",
    "hobby": "Balık tutmak",
    "queue": 0,
    "left": 0,
@@ -5884,12 +5884,12 @@
    "home": "Mimoza Sokağı No 3, Daire 2",
    "home_from": 1792821600,
    "job": [
-    "Banka Memuru",
-    "Miniakent Bankası",
+    "Elektrik-Elektronik Mühendisi",
+    "Miniakent Enerji A.Ş. · Miniakent Plaza, Kat 9",
     "office",
-    "banka"
+    "plaza"
    ],
-   "wp": "banka",
+   "wp": "enerji",
    "hobby": "Bisiklete binmek",
    "queue": 0,
    "left": 0,
@@ -12721,12 +12721,12 @@
    "home": "Kıyı Caddesi No 10, Daire 5",
    "home_from": 1792821600,
    "job": [
-    "İnşaat Mühendisi",
-    "Miniakent Mühendislik A.Ş. · Miniakent Plaza 2, Kat 10",
-    "office",
-    "plaza2"
+    "Polis",
+    "Miniakent Emniyet Müdürlüğü",
+    "patrol_all",
+    ""
    ],
-   "wp": "muhendislik",
+   "wp": "emniyet",
    "hobby": "Uçurtma uçurmak",
    "queue": 0,
    "left": 0,
@@ -35429,12 +35429,12 @@
    "home": "Doğu Banliyö E Blok, Daire 69",
    "home_from": 1792908000,
    "job": [
-    "Doktor",
-    "Miniakent Devlet Hastanesi",
-    "shop",
-    "hastane"
+    "Polis",
+    "Miniakent Emniyet Müdürlüğü",
+    "patrol_all",
+    ""
    ],
-   "wp": "hastane",
+   "wp": "emniyet",
    "hobby": "Fotoğraf çekmek",
    "queue": 0,
    "left": 0,
@@ -40955,12 +40955,12 @@
    "home": "Doğu Banliyö A Blok, Daire 70",
    "home_from": 1792994400,
    "job": [
-    "Hukuk Danışmanı",
-    "Miniakent Hukuk Bürosu · Miniakent Plaza, Kat 6",
-    "office",
-    "plaza"
+    "Veteriner",
+    "Miniakent Veteriner Kliniği",
+    "shop",
+    "veteriner"
    ],
-   "wp": "hukuk",
+   "wp": "veteriner",
    "hobby": "Yemek yapmak",
    "queue": 0,
    "left": 0,
@@ -45397,12 +45397,12 @@
    "home": "Doğu Banliyö B Blok, Daire 69",
    "home_from": 1792994400,
    "job": [
-    "Yazılımcı",
-    "Miniakent Alfa Yazılım A.Ş. · Miniakent Plaza, Kat 7",
-    "office",
-    "plaza"
+    "Veteriner",
+    "Miniakent Veteriner Kliniği",
+    "shop",
+    "veteriner"
    ],
-   "wp": "yazilim",
+   "wp": "veteriner",
    "hobby": "Kitap okumak",
    "queue": 0,
    "left": 0,
@@ -45591,12 +45591,12 @@
    "home": "Doğu Banliyö B Blok, Daire 73",
    "home_from": 1792994400,
    "job": [
-    "Doktor",
-    "Miniakent Sağlık Merkezi · Miniakent Plaza, Kat 2",
-    "office",
-    "plaza"
+    "Doğaçlama Tiyatrocu",
+    "Miniakent Parkı",
+    "area",
+    "park"
    ],
-   "wp": "saglik",
+   "wp": "park",
    "hobby": "Balık tutmak",
    "queue": 0,
    "left": 0,
@@ -63535,12 +63535,12 @@
    "home": "Doğu Banliyö E Blok, Daire 84",
    "home_from": 1793167200,
    "job": [
-    "Editör",
-    "Miniakent Gazetesi · Miniakent Plaza 3, Kat 6",
+    "İçerik Yazarı",
+    "Miniakent Tasarım Stüdyosu · Miniakent Plaza, Kat 8",
     "office",
-    "plaza3"
+    "plaza"
    ],
-   "wp": "gazete",
+   "wp": "tasarim",
    "hobby": "Yemek yapmak",
    "queue": 0,
    "left": 0
@@ -82844,12 +82844,12 @@
    "home": "Doğu Banliyö D Blok, Daire 131",
    "home_from": 1793451171,
    "job": [
-    "Satın Alma Sorumlusu",
-    "Miniakent Bankası",
-    "office",
-    "banka"
+    "Animatör",
+    "Grand Miniakent Oteli",
+    "hotel",
+    ""
    ],
-   "wp": "banka",
+   "wp": "otel",
    "hobby": "Kitap okumak",
    "queue": 0,
    "left": 0,
@@ -92386,12 +92386,12 @@
    "home": "Doğu Banliyö H Blok, Daire 69",
    "home_from": 1793512800,
    "job": [
-    "Muhasebeci",
-    "Miniakent Bankası",
-    "office",
-    "banka"
+    "Postacı",
+    "Miniakent Postanesi · Doğu Mahallesi",
+    "shop",
+    "postane"
    ],
-   "wp": "banka",
+   "wp": "postane",
    "hobby": "Satranç",
    "queue": 0,
    "left": 0,
@@ -99593,12 +99593,12 @@
    "home": "Doğu Banliyö B Blok, Daire 40",
    "home_from": 1793599200,
    "job": [
-    "Grafik Tasarımcı",
-    "Miniakent Tasarım Stüdyosu · Miniakent Plaza, Kat 8",
-    "office",
-    "plaza"
+    "Çiçekçi",
+    "Miniakent Çiçekçisi",
+    "shop",
+    "florist"
    ],
-   "wp": "tasarim",
+   "wp": "cicekci",
    "hobby": "Uçurtma uçurmak",
    "queue": 0,
    "left": 0
@@ -110752,12 +110752,12 @@
    "home": "Doğu Banliyö B Blok, Daire 115",
    "home_from": 1793772000,
    "job": [
-    "Okul Öncesi Öğretmeni",
-    "Miniakent Koleji",
-    "shop",
-    "kolej"
+    "Yazılımcı",
+    "Miniakent Alfa Yazılım A.Ş. · Miniakent Plaza, Kat 7",
+    "office",
+    "plaza"
    ],
-   "wp": "kolej",
+   "wp": "yazilim",
    "hobby": "Resim yapmak",
    "queue": 0,
    "left": 0,
@@ -125174,12 +125174,12 @@
    "home": "Doğu Banliyö I Blok, Daire 87",
    "home_from": 1793981674,
    "job": [
-    "Bale Eğitmeni",
-    "Miniakent Dans Kursu · Miniakent Plaza 3, Kat 3",
+    "Solist",
+    "Miniakent Sanat Atölyesi · Miniakent Plaza 3, Kat 10",
     "office",
     "plaza3"
    ],
-   "wp": "dans",
+   "wp": "sanat",
    "hobby": "Balık tutmak",
    "queue": 0,
    "left": 0,
@@ -134233,12 +134233,12 @@
    "home": "Doğu Banliyö C Blok, Daire 66",
    "home_from": 1794117600,
    "job": [
-    "Web Tasarımcı",
-    "Miniakent Gama Yazılım A.Ş. · Miniakent Plaza 4, Kat 4",
+    "3B Sanatçı",
+    "Miniakent Oyun Stüdyosu · Miniakent Plaza 2, Kat 5",
     "office",
-    "plaza4"
+    "plaza2"
    ],
-   "wp": "gama_yazilim",
+   "wp": "oyun",
    "hobby": "Yemek yapmak",
    "queue": 0,
    "left": 0
@@ -143105,12 +143105,12 @@
    "home": "Batı Banliyö D Blok, Daire 55",
    "home_from": 1794204000,
    "job": [
-    "Yatırım Danışmanı",
-    "Miniakent Yatırım Danışmanlığı · Miniakent Plaza 4, Kat 10",
-    "office",
-    "plaza4"
+    "Gıda Teknisyeni",
+    "Miniakent Gıda Ürünleri Fabrikası · Balıkçı Koyu",
+    "shop",
+    "gida_fabrika"
    ],
-   "wp": "yatirim",
+   "wp": "gida_fabrika",
    "hobby": "Bisiklete binmek",
    "queue": 0,
    "left": 0,
@@ -160256,12 +160256,12 @@
    "home": "Batı Banliyö F Blok, Daire 124",
    "home_from": 1794636000,
    "job": [
-    "Proje Uzmanı",
-    "Miniakent Mühendislik A.Ş. · Miniakent Plaza 2, Kat 10",
-    "office",
-    "plaza2"
+    "Hâkim",
+    "Miniakent Adliyesi",
+    "shop",
+    "adliye"
    ],
-   "wp": "muhendislik",
+   "wp": "adliye",
    "hobby": "Yemek yapmak",
    "queue": 0,
    "left": 0,
@@ -166121,12 +166121,12 @@
    "home": "Batı Banliyö H Blok, Daire 66",
    "home_from": 1794808800,
    "job": [
-    "Bale Eğitmeni",
-    "Miniakent Dans Kursu · Miniakent Plaza 3, Kat 3",
+    "Solist",
+    "Miniakent Sanat Atölyesi · Miniakent Plaza 3, Kat 10",
     "office",
     "plaza3"
    ],
-   "wp": "dans",
+   "wp": "sanat",
    "hobby": "Bisiklete binmek",
    "queue": 0,
    "left": 0,
@@ -182044,12 +182044,12 @@
    "home": "Doğu Banliyö C Blok, Daire 98",
    "home_from": 1796623200,
    "job": [
-    "Editör",
-    "Miniakent Yayınevi · Miniakent Plaza, Kat 11",
+    "İçerik Yazarı",
+    "Miniakent Tasarım Stüdyosu · Miniakent Plaza, Kat 8",
     "office",
     "plaza"
    ],
-   "wp": "yayinevi",
+   "wp": "tasarim",
    "hobby": "Balık tutmak",
    "queue": 0,
    "left": 0
@@ -184333,12 +184333,12 @@
    "home": "Doğu Banliyö B Blok, Daire 92",
    "home_from": 1797228000,
    "job": [
-    "Tercüman",
-    "Miniakent Çeviri Bürosu · Miniakent Plaza 3, Kat 12",
+    "Heykeltıraş",
+    "Miniakent Sanat Atölyesi · Miniakent Plaza 3, Kat 10",
     "office",
     "plaza3"
    ],
-   "wp": "ceviri",
+   "wp": "sanat",
    "hobby": "Resim yapmak",
    "queue": 0,
    "left": 0,
@@ -187604,12 +187604,12 @@
    "home": "Batı Banliyö D Blok, Daire 13",
    "home_from": 1797314400,
    "job": [
-    "Vinç Operatörü",
-    "Miniakent Yapı Mühendislik A.Ş. · Miniakent AVM şantiyesi",
-    "area",
-    "site"
+    "Solist",
+    "Miniakent Sanat Atölyesi · Miniakent Plaza 3, Kat 10",
+    "office",
+    "plaza3"
    ],
-   "wp": "santiye",
+   "wp": "sanat",
    "hobby": "Balık tutmak",
    "queue": 0,
    "left": 0
@@ -190580,12 +190580,12 @@
    "home": "Doğu Banliyö I Blok, Daire 36",
    "home_from": 1797487200,
    "job": [
-    "Gitar Öğretmeni",
-    "Miniakent Müzik Kursu · Miniakent Plaza 3, Kat 2",
-    "office",
-    "plaza3"
+    "Harita Mühendisi",
+    "Miniakent Yapı Mühendislik A.Ş. · Miniakent AVM şantiyesi",
+    "area",
+    "site"
    ],
-   "wp": "muzik",
+   "wp": "santiye",
    "hobby": "Kuşları izlemek",
    "queue": 0,
    "left": 0,
@@ -190791,12 +190791,12 @@
    "home": "Batı Banliyö D Blok, Daire 79",
    "home_from": 1797487200,
    "job": [
-    "Yoga Eğitmeni",
-    "Miniakent Spor Salonu · Miniakent Plaza, Kat 1",
-    "office",
-    "plaza"
+    "Polis",
+    "Miniakent Emniyet Müdürlüğü",
+    "patrol_all",
+    ""
    ],
-   "wp": "spor",
+   "wp": "emniyet",
    "hobby": "Yemek yapmak",
    "queue": 0,
    "left": 0,
@@ -191510,12 +191510,12 @@
    "home": "Doğu Banliyö B Blok, Daire 122",
    "home_from": 1797746400,
    "job": [
-    "Sosyal Medya Uzmanı",
-    "Miniakent Tasarım Stüdyosu · Miniakent Plaza, Kat 8",
+    "Avukat",
+    "Miniakent Avukatlık Bürosu · Miniakent Plaza 3, Kat 4",
     "office",
-    "plaza"
+    "plaza3"
    ],
-   "wp": "tasarim",
+   "wp": "avukatlik",
    "hobby": "Yüzmek",
    "queue": 0,
    "left": 0,
@@ -192403,12 +192403,12 @@
    "home": "Doğu Banliyö F Blok, Daire 77",
    "home_from": 1798092000,
    "job": [
-    "Metin Yazarı",
-    "Miniakent Reklam Ajansı · Miniakent Plaza 4, Kat 2",
-    "office",
-    "plaza4"
+    "Beden Eğitimi Öğretmeni",
+    "Miniakent Koleji",
+    "shop",
+    "kolej"
    ],
-   "wp": "reklam",
+   "wp": "kolej",
    "hobby": "Kitap okumak",
    "queue": 0,
    "left": 0,
@@ -195319,12 +195319,12 @@
    "home": "Doğu Banliyö D Blok, Daire 33",
    "home_from": 1798524000,
    "job": [
-    "Editör",
-    "Miniakent Gazetesi · Miniakent Plaza 3, Kat 6",
+    "Ressam",
+    "Miniakent Sanat Atölyesi · Miniakent Plaza 3, Kat 10",
     "office",
     "plaza3"
    ],
-   "wp": "gazete",
+   "wp": "sanat",
    "hobby": "Satranç",
    "queue": 0,
    "left": 0,
