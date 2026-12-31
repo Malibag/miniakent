@@ -1,6 +1,6 @@
 {
  "elektrik_yok": false,
- "updated": 1798673422,
+ "updated": 1798753348,
  "trains": [
   1798673400
  ],
@@ -196064,6 +196064,28 @@
    "hobby": "Resim yapmak",
    "queue": 0,
    "left": 0
+  },
+  {
+   "handle": "@arif__eren",
+   "arrive": 1798753725,
+   "move": 1798753725,
+   "home": "Doğu Banliyö J Blok, Daire 111",
+   "home_from": 1798753725,
+   "job": [
+    "Diş Teknisyeni",
+    "Miniakent Diş Kliniği · Miniakent Plaza 4, Kat 6",
+    "office",
+    "plaza4"
+   ],
+   "wp": "dis",
+   "hobby": "Bahçe işleri",
+   "queue": 0,
+   "left": 0,
+   "look": [
+    0,
+    0
+   ],
+   "hemen": 1
   }
  ]
 }
