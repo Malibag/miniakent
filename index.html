@@ -2933,14 +2933,14 @@ body.gece #mkb .ikili .hayir, body.gece #mkb .sekmeler button { border-color: va
 	const ETK_GRUP = [
 		["Su Sporları Merkezi", ["jetski", "jetski_p", "banana", "parasailing"]],
 		["Lunapark", ["lunapark", "luna_dolap", "luna_atli", "luna_gemi", "luna_salincak", "luna_kule", "luna_oto"]],
-		["Yılbaşı Ağacı", ["kartopu", "kartopu_mac", "kardan_adam"]]];
+		["Yılbaşı Ağacı", ["yilbasi_gece", "kartopu", "kartopu_mac", "kardan_adam"]]];
 	function etkinlikUretim(d, adi, iste) {
 		const satir = (ad, dugme) => `<div class="etk-s"><div class="ad">${ad}</div>${dugme}</div>`;
 		let h = "";
 		if (d.aktif) {
 			const a = d.aktif, sur = a.asama === "suruyor";
 			const as = a.asama === "yol" ? "Yolda" : a.asama === "bekliyor" ? `Kalkışı bekliyor · ${a.kalan} sn`
-				: a.asama === "soru" ? "Parkur mu, Serbest mi?" : (a.id === "kartopu" || a.id === "kartopu_mac" || a.id === "kardan_adam" ? "Katılıyor" : `Katılıyor · ${Math.max(1, Math.ceil(a.kalan / 60))} dakika kaldı`);
+				: a.asama === "soru" ? "Parkur mu, Serbest mi?" : (a.id === "kartopu" || a.id === "kartopu_mac" || a.id === "kardan_adam" || a.id === "yilbasi_gece" ? "Katılıyor" : `Katılıyor · ${Math.max(1, Math.ceil(a.kalan / 60))} dakika kaldı`);
 			h += `<div class="etk-s"><div class="ad">${esc(adi(a.id))}<small>${as}</small></div>
 				${a.asama === "soru" ? `<button data-jskip="1">Parkur</button><button data-jskip="0">Serbest</button>` : ""}
 				<button data-etkvazgec="1">${sur ? "Çık" : "Vazgeç"}</button></div>`;
@@ -3102,7 +3102,7 @@ body.gece #mkb .ikili .hayir, body.gece #mkb .sekmeler button { border-color: va
 				<button class="kucuk-d" data-girlband="1" ${gbKapali(iste) ? "disabled" : ""}>Girlband Ol</button></div>${halkaDugme(karakter)}`;
 			if (d.aktif) {
 				const a = d.aktif, sur = a.asama === "suruyor";
-				const as = a.asama === "yol" ? "Yolda" : a.asama === "bekliyor" ? `Kalkışı bekliyor · ${a.kalan} sn` : (a.id === "kartopu" || a.id === "kartopu_mac" || a.id === "kardan_adam" ? "Katılıyor" : `Katılıyor · ${Math.max(1, Math.ceil(a.kalan / 60))} dakika kaldı`);
+				const as = a.asama === "yol" ? "Yolda" : a.asama === "bekliyor" ? `Kalkışı bekliyor · ${a.kalan} sn` : (a.id === "kartopu" || a.id === "kartopu_mac" || a.id === "kardan_adam" || a.id === "yilbasi_gece" ? "Katılıyor" : `Katılıyor · ${Math.max(1, Math.ceil(a.kalan / 60))} dakika kaldı`);
 				h += `<div class="etk-s"><div class="ad">${esc(adi(a.id))}<small>${as}${sur ? " · erken çıkarsan ücret geri verilmez" : ""}</small></div>
 					<button data-etkvazgec="1">${sur ? "Çık" : "Vazgeç"}</button></div>`;   // erken çıkış (kullanıcı, 2026-11-17)
 			} else if (d.serbest === "Mesaide") {
@@ -4211,7 +4211,7 @@ body.gece #mkb .ikili .hayir, body.gece #mkb .sekmeler button { border-color: va
 		</script>
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"mainPack":"index-v202612300239.pck","fileSizes":{"index-v202612300239.pck":11837928,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"mainPack":"index-v202612312241.pck","fileSizes":{"index-v202612312241.pck":13497972,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
