@@ -1,6 +1,6 @@
 {
  "elektrik_yok": false,
- "updated": 1798763455,
+ "updated": 1798791050,
  "trains": [
   1798763400
  ],
@@ -196144,6 +196144,28 @@
     1,
     1
    ]
+  },
+  {
+   "handle": "@thebatur",
+   "arrive": 1798791450,
+   "move": 1798791450,
+   "home": "Doğu Banliyö G Blok, Daire 15",
+   "home_from": 1798791450,
+   "job": [
+    "Rezervasyon Uzmanı",
+    "Miniakent Turizm · Miniakent Plaza 2, Kat 7",
+    "office",
+    "plaza2"
+   ],
+   "wp": "turizm",
+   "hobby": "Bahçe işleri",
+   "queue": 0,
+   "left": 0,
+   "look": [
+    3,
+    0
+   ],
+   "hemen": 1
   }
  ]
 }
