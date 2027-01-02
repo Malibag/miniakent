@@ -1,6 +1,6 @@
 {
  "elektrik_yok": false,
- "updated": 1798849823,
+ "updated": 1798882231,
  "trains": [
   1798849800
  ],
@@ -196452,6 +196452,28 @@
     0,
     0
    ]
+  },
+  {
+   "handle": "@1zaferd",
+   "arrive": 1798882875,
+   "move": 1798882875,
+   "home": "Doğu Banliyö I Blok, Daire 110",
+   "home_from": 1798882875,
+   "job": [
+    "Proje Yöneticisi",
+    "Miniakent Holding · Miniakent Plaza 4, Kat 12",
+    "office",
+    "plaza4"
+   ],
+   "wp": "holding",
+   "hobby": "Fotoğraf çekmek",
+   "queue": 0,
+   "left": 0,
+   "look": [
+    0,
+    0
+   ],
+   "hemen": 1
   }
  ]
 }
