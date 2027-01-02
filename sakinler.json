@@ -1,6 +1,6 @@
 {
  "elektrik_yok": false,
- "updated": 1798882231,
+ "updated": 1798882276,
  "trains": [
   1798849800
  ],
@@ -196471,6 +196471,28 @@
    "left": 0,
    "look": [
     0,
+    0
+   ],
+   "hemen": 1
+  },
+  {
+   "handle": "@murat",
+   "arrive": 1798882875,
+   "move": 1798882875,
+   "home": "Doğu Banliyö I Blok, Daire 111",
+   "home_from": 1798882875,
+   "job": [
+    "Yazılım Eğitmeni",
+    "Miniakent Bilişim Akademisi · Miniakent Plaza 4, Kat 9",
+    "office",
+    "plaza4"
+   ],
+   "wp": "akademi",
+   "hobby": "Gitar çalmak",
+   "queue": 0,
+   "left": 0,
+   "look": [
+    3,
     0
    ],
    "hemen": 1
