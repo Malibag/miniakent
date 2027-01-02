@@ -1,6 +1,6 @@
 {
  "elektrik_yok": false,
- "updated": 1798882276,
+ "updated": 1798893170,
  "trains": [
   1798849800
  ],
@@ -196493,6 +196493,28 @@
    "left": 0,
    "look": [
     3,
+    0
+   ],
+   "hemen": 1
+  },
+  {
+   "handle": "@safak5harf",
+   "arrive": 1798893675,
+   "move": 1798893675,
+   "home": "Doğu Banliyö I Blok, Daire 116",
+   "home_from": 1798893675,
+   "job": [
+    "3B Sanatçı",
+    "Miniakent Oyun Stüdyosu · Miniakent Plaza 2, Kat 5",
+    "office",
+    "plaza2"
+   ],
+   "wp": "oyun",
+   "hobby": "Kuşları izlemek",
+   "queue": 0,
+   "left": 0,
+   "look": [
+    4,
     0
    ],
    "hemen": 1
